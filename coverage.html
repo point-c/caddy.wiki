@@ -1,0 +1,2686 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>forward-tcp: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/point-c/caddy/module/forward-tcp/forward_tcp.go (100.0%)</option>
+				
+				<option value="file1">github.com/point-c/caddy/module/forward/forward.go (100.0%)</option>
+				
+				<option value="file2">github.com/point-c/caddy/module/listener/listener.go (100.0%)</option>
+				
+				<option value="file3">github.com/point-c/caddy/module/merge-listener-wrapper/merge-listener-wrapper.go (100.0%)</option>
+				
+				<option value="file4">github.com/point-c/caddy/module/module.go (100.0%)</option>
+				
+				<option value="file5">github.com/point-c/caddy/module/point-c/point-c.go (100.0%)</option>
+				
+				<option value="file6">github.com/point-c/caddy/module/rand/rand.go (100.0%)</option>
+				
+				<option value="file7">github.com/point-c/caddy/module/stub-listener/stub-listener.go (100.0%)</option>
+				
+				<option value="file8">github.com/point-c/caddy/module/sysnet/sysnet.go (100.0%)</option>
+				
+				<option value="file9">github.com/point-c/caddy/module/wg/client.go (100.0%)</option>
+				
+				<option value="file10">github.com/point-c/caddy/module/wg/internal/net.go (100.0%)</option>
+				
+				<option value="file11">github.com/point-c/caddy/module/wg/internal/wg.go (100.0%)</option>
+				
+				<option value="file12">github.com/point-c/caddy/module/wg/server.go (100.0%)</option>
+				
+				<option value="file13">github.com/point-c/caddy/pkg/caddyreg/reg.go (100.0%)</option>
+				
+				<option value="file14">github.com/point-c/caddy/pkg/channel-listener/channel-listener.go (100.0%)</option>
+				
+				<option value="file15">github.com/point-c/caddy/pkg/configvalues/caddyfile-unmarshaler.go (100.0%)</option>
+				
+				<option value="file16">github.com/point-c/caddy/pkg/configvalues/unmarshaller.go (100.0%)</option>
+				
+				<option value="file17">github.com/point-c/caddy/pkg/configvalues/values.go (100.0%)</option>
+				
+				<option value="file18">github.com/point-c/caddy/pkg/lifecycler/lifecycler.go (100.0%)</option>
+				
+				<option value="file19">github.com/point-c/caddy/pkg/test-caddy/caddy.go (100.0%)</option>
+				
+				<option value="file20">github.com/point-c/caddy/pkg/test-caddy/conn.go (100.0%)</option>
+				
+				<option value="file21">github.com/point-c/caddy/pkg/test-caddy/dialer.go (100.0%)</option>
+				
+				<option value="file22">github.com/point-c/caddy/pkg/test-caddy/listener.go (100.0%)</option>
+				
+				<option value="file23">github.com/point-c/caddy/pkg/test-caddy/lookup.go (100.0%)</option>
+				
+				<option value="file24">github.com/point-c/caddy/pkg/test-caddy/net.go (100.0%)</option>
+				
+				<option value="file25">github.com/point-c/caddy/pkg/test-caddy/netop.go (100.0%)</option>
+				
+				<option value="file26">github.com/point-c/caddy/pkg/test-caddy/network.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">// Package forward_tcp forwards TCP traffic.
+package forward_tcp
+
+import (
+        "context"
+        "errors"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/point-c/caddy/module/forward"
+        "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "github.com/point-c/simplewg"
+        "go.mrchanchal.com/zaphandler"
+        "io"
+        "log/slog"
+        "net"
+        "sync"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*ForwardTCP]()
+}</span>
+
+var (
+        _ forward.ForwardProto  = (*ForwardTCP)(nil)
+        _ caddy.Module          = (*ForwardTCP)(nil)
+        _ caddyfile.Unmarshaler = (*ForwardTCP)(nil)
+        _ caddy.Provisioner     = (*ForwardTCP)(nil)
+        _ caddy.CleanerUpper    = (*ForwardTCP)(nil)
+)
+
+type (
+        // ForwardTCP is able to forward TCP traffic through networks.
+        ForwardTCP struct {
+                Ports   configvalues.PortPair `json:"ports"`
+                BufSize BufSize               `json:"buf"`
+                logger  *slog.Logger
+                ctx     context.Context
+                cancel  func()
+                wait    func()
+        }
+        BufSize = configvalues.CaddyTextUnmarshaler[uint64, configvalues.ValueUnsigned[uint64], *configvalues.ValueUnsigned[uint64]]
+)
+
+// Provision implements [caddy.Provisioner].
+func (f *ForwardTCP) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        f.logger = slog.New(zaphandler.New(ctx.Logger()))
+        f.ctx, f.cancel = context.WithCancel(ctx)
+        return nil
+}</span>
+
+// Cleanup implements [caddy.CleanerUpper].
+func (f *ForwardTCP) Cleanup() error <span class="cov8" title="1">{
+        if f.cancel != nil </span><span class="cov8" title="1">{
+                f.cancel()
+        }</span>
+        <span class="cov8" title="1">if f.wait != nil </span><span class="cov8" title="1">{
+                f.wait()
+        }</span>
+        <span class="cov8" title="1">f.ctx = nil
+        f.wait = nil
+        f.logger = nil
+        f.cancel = nil
+        return nil</span>
+}
+
+// CaddyModule implements [caddy.Module].
+func (f *ForwardTCP) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[ForwardTCP, *ForwardTCP]("point-c.op.forward.tcp")
+}</span>
+
+// UnmarshalCaddyfile unmarshals the caddyfile.
+// Buffer size is the size of the buffer to use per stream direction.
+// Buffer size will be double the specified amount per connection.
+// ```
+//
+//        point-c netops {
+//            forward &lt;src network name&gt;:&lt;dst network name&gt; {
+//                            tcp &lt;src port&gt;:&lt;dst port&gt; [buffer size]
+//            }
+//        }
+//
+// ```
+func (f *ForwardTCP) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        for d.Next() </span><span class="cov8" title="1">{
+                if d.Val() == "tcp" </span><span class="cov8" title="1">{
+                        if !d.NextArg() </span><span class="cov8" title="1">{
+                                return d.ArgErr()
+                        }</span>
+                }
+
+                <span class="cov8" title="1">if err := f.Ports.UnmarshalCaddyfile(d); err != nil </span><span class="cov8" title="1">{
+                        return err
+                }</span>
+
+                <span class="cov8" title="1">if d.NextArg() </span><span class="cov8" title="1">{
+                        if err := f.BufSize.UnmarshalCaddyfile(d); err != nil </span><span class="cov8" title="1">{
+                                return err
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Start implements [ForwardProto]. It is responsible for starting the forwarding of network traffic.
+func (f *ForwardTCP) Start(n *forward.ForwardNetworks) error <span class="cov8" title="1">{
+        ln, err := n.Src.Listen(&amp;net.TCPAddr{IP: n.Src.LocalAddr(), Port: int(f.Ports.Value().Left)})
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">context.AfterFunc(f.ctx, func() </span><span class="cov8" title="1">{ ln.Close() }</span>)
+
+        <span class="cov8" title="1">var wg simplewg.Wg
+        f.wait = wg.Wait
+
+        bufSize := f.BufSize.Value()
+        if bufSize == 0 </span><span class="cov8" title="1">{
+                bufSize = 4096
+        }</span>
+        <span class="cov8" title="1">copyBufs := sync.Pool{New: func() any </span><span class="cov8" title="1">{ return make([]byte, bufSize) }</span>}
+
+        <span class="cov8" title="1">conns := make(chan net.Conn)
+        wg.Go(func() </span><span class="cov8" title="1">{ ListenLoop(ln, conns) }</span>)
+        <span class="cov8" title="1">pairs := make(chan *ConnPair)
+        var pairsListeners sync.WaitGroup
+        dialed := make(chan *ConnPair)
+        var dialedListeners sync.WaitGroup
+        for i := 0; i &lt; 10; i++ </span><span class="cov8" title="1">{
+                pairsListeners.Add(1)
+                dialedListeners.Add(1)
+                wg.Go(func() </span><span class="cov8" title="1">{ defer pairsListeners.Done(); PrepareConnPairLoop(f.ctx, f.logger, conns, pairs) }</span>)
+                <span class="cov8" title="1">wg.Go(func() </span><span class="cov8" title="1">{ defer dialedListeners.Done(); DialRemoteLoop(n.Dst, f.Ports.Value().Right, pairs, dialed) }</span>)
+                <span class="cov8" title="1">wg.Go(func() </span><span class="cov8" title="1">{
+                        StartCopyLoop(dialed, func(done func(), logger *slog.Logger, dst io.Writer, src io.Reader) </span><span class="cov8" title="1">{
+                                buf := copyBufs.Get().([]byte)
+                                defer copyBufs.Put(buf)
+                                TcpCopy(done, logger, dst, src, buf)
+                        }</span>)
+                })
+        }
+
+        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                defer close(pairs)
+                pairsListeners.Wait()
+        }</span>()
+        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                defer close(dialed)
+                dialedListeners.Wait()
+        }</span>()
+        <span class="cov8" title="1">return nil</span>
+}
+
+// ListenLoop accepts connections and sends them to the next operation.
+func ListenLoop(ln net.Listener, conns chan&lt;- net.Conn) <span class="cov8" title="1">{
+        defer close(conns)
+        for </span><span class="cov8" title="1">{
+                c, err := ln.Accept()
+                if err != nil </span><span class="cov8" title="1">{
+                        return
+                }</span>
+                <span class="cov8" title="1">conns &lt;- c</span>
+        }
+}
+
+var connPairPool = sync.Pool{New: func() any <span class="cov8" title="1">{ return new(ConnPair) }</span>}
+
+// PrepareConnPairLoop initializes the forwarding session.
+func PrepareConnPairLoop(ctx context.Context, logger *slog.Logger, conns &lt;-chan net.Conn, pairs chan&lt;- *ConnPair) <span class="cov8" title="1">{
+        for c := range conns </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-ctx.Done():<span class="cov8" title="1">
+                        c.Close()</span>
+                default:<span class="cov8" title="1">
+                        cp := connPairPool.Get().(*ConnPair)
+                        cp.Tunnel = nil
+                        cp.Logger = logger
+                        // Copy c so it can be used in goroutines
+                        cp.Remote = c
+                        // Prepare connection specific context
+                        cp.Ctx, cp.Cancel = context.WithCancel(ctx)
+                        // Prevent leakage?
+                        context.AfterFunc(ctx, cp.Cancel)
+                        // Close remote connection when context is canceled
+                        context.AfterFunc(cp.Ctx, func() </span><span class="cov8" title="1">{ cp.Remote.Close() }</span>)
+                        <span class="cov8" title="1">pairs &lt;- cp</span>
+                }
+        }
+}
+
+// ConnPair helps manage the state of a forwarding session.
+type ConnPair struct {
+        Ctx    context.Context
+        Cancel context.CancelFunc
+        Remote net.Conn
+        Tunnel net.Conn
+        Logger *slog.Logger
+}
+
+// DialTunnel does the actual remote dialing.
+func (cp *ConnPair) DialTunnel(n point_c.Net, dstPort uint16) bool <span class="cov8" title="1">{
+        // Prepare dialer that will preserve remote ip
+        remote := cp.Remote.RemoteAddr().(*net.TCPAddr).IP
+        d := n.Dialer(remote, 0)
+
+        // Dial in the tunnel
+        rc, err := d.Dial(cp.Ctx, &amp;net.TCPAddr{IP: n.LocalAddr(), Port: int(dstPort)})
+        if err != nil </span><span class="cov8" title="1">{
+                cp.Logger.Error("failed to dial", "remote", remote, "local", n.LocalAddr(), "port", dstPort, "err", err)
+                // Don't leak context, close remote connection
+                cp.Cancel()
+                // Remote might be temporarily down, don't kill everything because of one problem
+                return false
+        }</span>
+        <span class="cov8" title="1">cp.Tunnel = rc
+        // Close tunnel connection when context is canceled
+        context.AfterFunc(cp.Ctx, func() </span><span class="cov8" title="1">{ cp.Tunnel.Close() }</span>)
+        <span class="cov8" title="1">return true</span>
+}
+
+// DialRemoteLoop is responsible for dialing the receiver.
+func DialRemoteLoop(n point_c.Net, dstPort uint16, pairs &lt;-chan *ConnPair, dialed chan&lt;- *ConnPair) <span class="cov8" title="1">{
+        var wg simplewg.Wg
+        // Wait for any senders on pairs to finish
+        defer wg.Wait()
+        for c := range pairs </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-c.Ctx.Done():<span class="cov8" title="1">
+                        connPairPool.Put(c)
+                        c.Cancel()</span>
+                default:<span class="cov8" title="1">
+                        c := c
+                        wg.Go(func() </span><span class="cov8" title="1">{
+                                if c.DialTunnel(n, dstPort) </span><span class="cov8" title="1">{
+                                        dialed &lt;- c
+                                }</span>
+                        })
+                }
+        }
+}
+
+// StartCopyLoop manages starting the copy for both TCP stream directions.
+func StartCopyLoop(pairs &lt;-chan *ConnPair, copyFn func(done func(), logger *slog.Logger, dst io.Writer, src io.Reader)) <span class="cov8" title="1">{
+        var wg simplewg.Wg
+        defer wg.Wait()
+        for p := range pairs </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-p.Ctx.Done():<span class="cov8" title="1">
+                        connPairPool.Put(p)
+                        p.Cancel()</span>
+                default:<span class="cov8" title="1">
+                        c := p
+                        var pwg sync.WaitGroup
+                        pwg.Add(2)
+                        wg.Go(func() </span><span class="cov8" title="1">{ defer pwg.Done(); copyFn(c.Cancel, c.Logger, c.Remote, c.Tunnel) }</span>)
+                        <span class="cov8" title="1">wg.Go(func() </span><span class="cov8" title="1">{ defer pwg.Done(); copyFn(c.Cancel, c.Logger, c.Tunnel, c.Remote) }</span>)
+                        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                                defer connPairPool.Put(c)
+                                pwg.Wait()
+                        }</span>()
+                }
+        }
+}
+
+// TcpCopy is the low level function that does the actual copying of TCP traffic. It only copies the stream in one direction e.g. src-&gt;dst or dst-&gt;src.
+func TcpCopy(done func(), logger *slog.Logger, dst io.Writer, src io.Reader, buf []byte) <span class="cov8" title="1">{
+        defer done()
+        if _, err := io.CopyBuffer(dst, src, buf); err != nil &amp;&amp; !errors.Is(err, io.EOF) &amp;&amp; !errors.Is(err, net.ErrClosed) </span><span class="cov8" title="1">{
+                logger.Error("error copying data between connections", "error", err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Package forward manages network forwarders.
+package forward
+
+import (
+        "encoding/json"
+        "errors"
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "github.com/point-c/caddy/pkg/lifecycler"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*Forward]()
+}</span>
+
+var (
+        _ point_c.NetOp         = (*Forward)(nil)
+        _ caddy.Provisioner     = (*Forward)(nil)
+        _ caddy.CleanerUpper    = (*Forward)(nil)
+        _ caddy.Module          = (*Forward)(nil)
+        _ caddyfile.Unmarshaler = (*Forward)(nil)
+)
+
+type (
+        // Forward manages forwarders for internet traffic.
+        Forward struct {
+                ForwardsRaw []json.RawMessage         `json:"forwards,omitempty" caddy:"namespace=point-c.op.forward inline_key=forward"`
+                Hosts       configvalues.HostnamePair `json:"hosts"`
+                lf          lifecycler.LifeCycler[*ForwardNetworks]
+        }
+        // ForwardProto is implemented by modules in the "point-c.op.forward" namespace.
+        ForwardProto = lifecycler.LifeCyclable[*ForwardNetworks]
+        // ForwardNetworks contains the networks that have their traffic forwarded.
+        ForwardNetworks struct{ Src, Dst point_c.Net }
+)
+
+// Provision implements [caddy.Provisioner].
+func (f *Forward) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        return f.lf.Provision(ctx, &amp;lifecycler.ProvisionInfo{
+                StructPointer: f,
+                FieldName:     "ForwardsRaw",
+                Raw:           &amp;f.ForwardsRaw,
+        })
+}</span>
+
+// Start implements [NetOp].
+func (f *Forward) Start(lookup point_c.NetLookup) error <span class="cov8" title="1">{
+        check := func(name string, n *point_c.Net) error </span><span class="cov8" title="1">{
+                if v, ok := lookup.Lookup(name); ok </span><span class="cov8" title="1">{
+                        *n = v
+                        return nil
+                }</span>
+                <span class="cov8" title="1">return fmt.Errorf("host %q not found", name)</span>
+        }
+
+        <span class="cov8" title="1">var fn ForwardNetworks
+        if err := errors.Join(
+                check(f.Hosts.Value().Left, &amp;fn.Src),
+                check(f.Hosts.Value().Right, &amp;fn.Dst),
+        ); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">f.lf.SetValue(&amp;fn)
+        return f.lf.Start()</span>
+}
+
+// Cleanup implements [caddy.CleanerUpper].
+func (f *Forward) Cleanup() error <span class="cov8" title="1">{ return f.lf.Cleanup() }</span>
+
+// CaddyModule implements [caddy.Module].
+func (f *Forward) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[Forward, *Forward]("point-c.op.forward")
+}</span>
+
+// UnmarshalCaddyfile unmarshals the caddyfile.
+// ```
+//
+//        point-c netops {
+//            forward &lt;src network name&gt;:&lt;dst network name&gt; {
+//                            &lt;submodule name&gt; &lt;submodule config&gt;
+//            }
+//        }
+//
+// ```
+func (f *Forward) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        return f.lf.UnmarshalCaddyfile(d, &amp;lifecycler.CaddyfileInfo{
+                ModuleID:           []string{"point-c", "op", "forward"},
+                Raw:                &amp;f.ForwardsRaw,
+                SubModuleSpecifier: "forward",
+                ParseVerbLine:      &amp;f.Hosts,
+        })
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">// Package listener allows Caddy to listen on arbitrary networks.
+package listener
+
+import (
+        "errors"
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/point-c/caddy/module/merge-listener-wrapper"
+        point_c2 "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "net"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*Listener]()
+}</span>
+
+var (
+        _ caddy.Provisioner                       = (*Listener)(nil)
+        _ net.Listener                            = (*Listener)(nil)
+        _ caddy.Module                            = (*Listener)(nil)
+        _ caddyfile.Unmarshaler                   = (*Listener)(nil)
+        _ merge_listener_wrapper.ListenerProvider = (*Listener)(nil)
+)
+
+// Listener allows a caddy server to listen on a point-c network.
+type Listener struct {
+        Name configvalues.Hostname `json:"name"`
+        Port configvalues.Port     `json:"port"`
+        ln   net.Listener
+}
+
+// Provision implements [caddy.Provisioner].
+func (p *Listener) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        m, err := ctx.App("point-c")
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">n, ok := m.(point_c2.NetLookup).Lookup(p.Name.Value())
+        if !ok </span><span class="cov8" title="1">{
+                return fmt.Errorf("point-c net %q does not exist", p.Name.Value())
+        }</span>
+
+        <span class="cov8" title="1">ln, err := n.Listen(&amp;net.TCPAddr{IP: n.LocalAddr(), Port: int(p.Port.Value())})
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">p.ln = ln
+        return nil</span>
+}
+
+// Accept implements [net.Listener].
+func (p *Listener) Accept() (net.Conn, error) <span class="cov8" title="1">{ return p.ln.Accept() }</span>
+
+// Close implements [net.Listener].
+func (p *Listener) Close() error <span class="cov8" title="1">{ return p.ln.Close() }</span>
+
+// Addr implements [net.Listener].
+func (p *Listener) Addr() net.Addr <span class="cov8" title="1">{ return p.ln.Addr() }</span>
+
+// CaddyModule implements [caddy.Module].
+func (*Listener) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[Listener, *Listener]("caddy.listeners.merge.point-c")
+}</span>
+
+// Start implement [ListenerProvider].
+func (p *Listener) Start(fn func(net.Listener)) error <span class="cov8" title="1">{ fn(p); return nil }</span>
+
+// UnmarshalCaddyfile unmarshals the caddyfile.
+// ```
+//
+//                {
+//                  servers :443 {
+//                    listener_wrappers {
+//                      merge {
+//                    # this is the actual listener definition
+//                        point-c &lt;network name&gt; &lt;port to expose&gt;
+//                      }
+//                  # make sure tls goes after otherwise encryption will be dropped
+//                      tls
+//                    }
+//                  }
+//                }
+//
+// ```
+func (p *Listener) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        for d.Next() </span><span class="cov8" title="1">{
+                var name, port string
+                if !d.Args(&amp;name, &amp;port) </span><span class="cov8" title="1">{
+                        return d.ArgErr()
+                }</span>
+                <span class="cov8" title="1">if err := errors.Join(
+                        p.Name.UnmarshalText([]byte(name)),
+                        p.Port.UnmarshalText([]byte(port)),
+                ); err != nil </span><span class="cov8" title="1">{
+                        return err
+                }</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">// Package merge_listener_wrapper allows Caddy to listen on multiple listeners.
+package merge_listener_wrapper
+
+import (
+        "encoding/json"
+        "errors"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/channel-listener"
+        "github.com/point-c/caddy/pkg/lifecycler"
+        "net"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*MergeWrapper]()
+}</span>
+
+var (
+        _ caddy.Provisioner     = (*MergeWrapper)(nil)
+        _ caddy.CleanerUpper    = (*MergeWrapper)(nil)
+        _ caddy.ListenerWrapper = (*MergeWrapper)(nil)
+        _ caddy.Module          = (*MergeWrapper)(nil)
+        _ caddyfile.Unmarshaler = (*MergeWrapper)(nil)
+)
+
+type (
+        // MergeWrapper loads multiple [net.Listener]s and aggregates their [net.Conn]s into a single [net.Listener].
+        // It allows caddy to accept connections from multiple sources.
+        MergeWrapper struct {
+                // ListenerRaw is a slice of JSON-encoded data representing listener configurations.
+                // These configurations are used to create the actual net.Listener instances.
+                // Listeners should implement [net.Listener] and be in the 'caddy.listeners.merge.listeners' namespace.
+                ListenerRaw []json.RawMessage `json:"listeners" caddy:"namespace=caddy.listeners.merge inline_key=listener"`
+
+                // listeners is a slice of net.Listener instances created based on the configurations
+                // provided in ListenerRaw. These listeners are the actual network listeners that
+                // will be accepting connections.
+                listeners []net.Listener
+
+                // conns is a channel for net.Conn instances. Connections accepted by any of the
+                // listeners in the 'listeners' slice are sent through this channel.
+                // This channel is passed to the constructor of [channel_listener.Listener].
+                conns chan net.Conn
+
+                lf lifecycler.LifeCycler[func(net.Listener)]
+        }
+        // ListenerProvider is implemented by modules in the "caddy.listeners.merge" namespace.
+        ListenerProvider lifecycler.LifeCyclable[func(net.Listener)]
+)
+
+// CaddyModule implements [caddy.Module].
+func (p *MergeWrapper) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[MergeWrapper, *MergeWrapper]("caddy.listeners.merge")
+}</span>
+
+// Provision implements [caddy.Provisioner].
+// It loads the listeners from their configs and asserts them to [net.Listener].
+// Any failed assertions will cause a panic.
+func (p *MergeWrapper) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        p.conns = make(chan net.Conn)
+        p.lf.SetValue(func(ln net.Listener) </span><span class="cov8" title="1">{ p.listeners = append(p.listeners, ln) }</span>)
+        <span class="cov8" title="1">if err := p.lf.Provision(ctx, &amp;lifecycler.ProvisionInfo{
+                StructPointer: p,
+                FieldName:     "ListenerRaw",
+                Raw:           &amp;p.ListenerRaw,
+        }); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return p.lf.Start()</span>
+}
+
+// Cleanup implements [caddy.CleanerUpper].
+// All wrapped listeners are closed and the struct is cleared.
+func (p *MergeWrapper) Cleanup() (err error) <span class="cov8" title="1">{
+        for _, ln := range p.listeners </span><span class="cov8" title="1">{
+                err = errors.Join(err, ln.Close())
+        }</span>
+        <span class="cov8" title="1">err = errors.Join(err, p.lf.Cleanup())
+        *p = MergeWrapper{}
+        return</span>
+}
+
+// WrapListener implements [caddy.ListenerWrapper].
+// The listener passed in is closed by [MergeWrapper] during cleanup.
+func (p *MergeWrapper) WrapListener(ls net.Listener) net.Listener <span class="cov8" title="1">{
+        p.listeners = append(p.listeners, ls)
+        cl := channel_listener.New(p.conns, ls.Addr())
+        for _, ls := range p.listeners </span><span class="cov8" title="1">{
+                go listen(ls, p.conns, cl.Done(), cl.CloseWithErr)
+        }</span>
+        <span class="cov8" title="1">return cl</span>
+}
+
+// listen manages incoming network connections on a given listener.
+// It sends accepted connections to the 'conns' channel. When a
+// signal is sent to the 'done' channel any accepted connections not passed on are closed and ignored.
+// In case of an error during accepting a connection, it calls the 'finish' function with the error.
+func listen(ls net.Listener, conns chan&lt;- net.Conn, done &lt;-chan struct{}, finish func(error) error) <span class="cov8" title="1">{
+        for </span><span class="cov8" title="1">{
+                c, err := ls.Accept()
+                if err != nil </span><span class="cov8" title="1">{
+                        // If one connection errors on Accept, pass the error on and close all other connections.
+                        // Only the first error from an Accept will be passed on.
+                        _ = finish(err)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">select </span>{
+                case &lt;-done:<span class="cov8" title="1">
+                        // The connection has been closed, close the received connection and ignore it.
+                        _ = c.Close()
+                        continue</span>
+                case conns &lt;- c:<span class="cov8" title="1"></span>
+                        // Connection has been accepted
+                }
+        }
+}
+
+// UnmarshalCaddyfile implements [caddyfile.Unmarshaler].
+// Must have at least one listener to aggregate with the wrapped listener.
+// `tls` should come specifically after any `merge` directives.
+//
+// ```
+//
+//         http caddyfile:
+//                {
+//                  servers :443 {
+//                    listener_wrappers {
+//                      merge {
+//                        &lt;submodule name&gt; &lt;submodule config&gt;
+//                      }
+//                      tls
+//                    }
+//                  }
+//                }
+//
+// ```
+func (p *MergeWrapper) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        return p.lf.UnmarshalCaddyfile(d, &amp;lifecycler.CaddyfileInfo{
+                ModuleID:           []string{"caddy", "listeners", "merge"},
+                Raw:                &amp;p.ListenerRaw,
+                SubModuleSpecifier: "listener",
+        })
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">// Package module allows importing all modules at once.
+package module
+
+import (
+        _ "github.com/point-c/caddy/module/forward"
+        _ "github.com/point-c/caddy/module/forward-tcp"
+        _ "github.com/point-c/caddy/module/listener"
+        _ "github.com/point-c/caddy/module/merge-listener-wrapper"
+        _ "github.com/point-c/caddy/module/point-c"
+        _ "github.com/point-c/caddy/module/rand"
+        _ "github.com/point-c/caddy/module/stub-listener"
+        _ "github.com/point-c/caddy/module/sysnet"
+        _ "github.com/point-c/caddy/module/wg"
+)
+
+func init() <span class="cov8" title="1">{ _ = 1 }</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">// Package point_c allows Caddy to manage networks.
+package point_c
+
+import (
+        "context"
+        "encoding/json"
+        "errors"
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "github.com/point-c/caddy/pkg/lifecycler"
+        "net"
+)
+
+const (
+        CaddyfilePointCName = "point-c"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*Pointc]()
+        httpcaddyfile.RegisterGlobalOption(CaddyfilePointCName, configvalues.CaddyfileUnmarshaler[Pointc, *Pointc](CaddyfilePointCName))
+}</span>
+
+var (
+        _ caddy.Provisioner     = (*Pointc)(nil)
+        _ caddy.Module          = (*Pointc)(nil)
+        _ caddy.App             = (*Pointc)(nil)
+        _ caddyfile.Unmarshaler = (*Pointc)(nil)
+        _ caddy.CleanerUpper    = (*Pointc)(nil)
+        _ NetLookup             = (*Pointc)(nil)
+)
+
+type (
+        // RegisterFunc registers a unique name to a [Net] tunnel.
+        // Since ip addresses may be arbitrary depending on what the application is doing in the tunnel, names are used as lookup.
+        // This also helps with configuration, so that users don't need to remember ip addresses.
+        RegisterFunc func(string, Net) error
+        // Net is a peer in the networking stack. If it has a local address [Net.LocalAddress] should return a non-nil value.
+        Net interface {
+                // Listen listens on the given address with the TCP protocol.
+                Listen(addr *net.TCPAddr) (net.Listener, error)
+                // ListenPacket listens on the given address with the UDP protocol.
+                ListenPacket(addr *net.UDPAddr) (net.PacketConn, error)
+                // Dialer returns a [Dialer] with a given local address. If the network does not support arbitrary remote addresses this value can be ignored.
+                Dialer(laddr net.IP, port uint16) Dialer
+                // LocalAddr is the local address of the net interface. If it does not have one, return nil.
+                LocalAddr() net.IP
+        }
+        Dialer interface {
+                // Dial dials a remote address with the TCP protocol.
+                Dial(context.Context, *net.TCPAddr) (net.Conn, error)
+                // DialPacket dials a remote address with the UDP protocol.
+                DialPacket(*net.UDPAddr) (net.PacketConn, error)
+        }
+        // Network is implemented by modules in the "point-c.net" namespace.
+        Network = lifecycler.LifeCyclable[RegisterFunc]
+        // NetOp is implemented by modules in the "point-c.op" namespace.
+        NetOp = lifecycler.LifeCyclable[NetLookup]
+)
+
+// NetLookup is implemented by [Pointc].
+type NetLookup interface {
+        Lookup(string) (Net, bool)
+}
+
+// Pointc allows usage of networks through a [net]-ish interface.
+type Pointc struct {
+        NetworksRaw []json.RawMessage `json:"networks,omitempty" caddy:"namespace=point-c.net inline_key=type"`
+        NetOps      []json.RawMessage `json:"net-ops,omitempty" caddy:"namespace=point-c.op inline_key=op"`
+        lf          lifecycler.LifeCycler[RegisterFunc]
+        ops         lifecycler.LifeCycler[NetLookup]
+        net         map[string]Net
+}
+
+// CaddyModule implements [caddy.Module].
+func (*Pointc) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[Pointc, *Pointc]("point-c")
+}</span>
+
+// Register adds a new network to the [Pointc] instance.
+// The 'key' parameter is a unique identifier for the network.
+// On success, the network is registered with the [Pointc] instance.
+func (pc *Pointc) Register(key string, n Net) error <span class="cov8" title="1">{
+        if _, ok := pc.net[key]; ok </span><span class="cov8" title="1">{
+                return fmt.Errorf("network %q already exists", key)
+        }</span>
+        <span class="cov8" title="1">pc.net[key] = n
+        return nil</span>
+}
+
+// Provision implements [caddy.Provisioner].
+func (pc *Pointc) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        pc.net = map[string]Net{}
+        pc.ops.SetValue(pc)
+        pc.lf.SetValue(pc.Register)
+
+        if err := pc.lf.Provision(ctx, &amp;lifecycler.ProvisionInfo{
+                StructPointer: pc,
+                FieldName:     "NetworksRaw",
+                Raw:           &amp;pc.NetworksRaw,
+        }); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err := pc.lf.Start(); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err := pc.ops.Provision(ctx, &amp;lifecycler.ProvisionInfo{
+                StructPointer: pc,
+                FieldName:     "NetOps",
+                Raw:           &amp;pc.NetOps,
+        }); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return pc.ops.Start()</span>
+}
+
+// Start implements [caddy.App].
+func (pc *Pointc) Start() error <span class="cov8" title="1">{ return nil }</span>
+
+// Stop implements [caddy.App].
+func (pc *Pointc) Stop() error <span class="cov8" title="1">{ return nil }</span>
+
+// Cleanup implements [caddy.CleanerUpper].
+func (pc *Pointc) Cleanup() error <span class="cov8" title="1">{ return errors.Join(pc.lf.Cleanup(), pc.ops.Cleanup()) }</span>
+
+// Lookup gets a [Net] by its declared name.
+func (pc *Pointc) Lookup(name string) (Net, bool) <span class="cov8" title="1">{
+        n, ok := pc.net[name]
+        return n, ok
+}</span>
+
+// UnmarshalCaddyfile unmarshals a submodules from a caddyfile.
+// The `netops` modifier causes the modules to be loaded as netops.
+//
+//         ```
+//                {
+//                  point-c [netops] {
+//                    &lt;submodule name&gt; &lt;submodule config&gt;
+//                  }
+//                }
+//         ```
+func (pc *Pointc) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        for d.Next() </span><span class="cov8" title="1">{
+                if v := d.Val(); !d.NextArg() &amp;&amp; v == "point-c" </span><span class="cov8" title="1">{
+                        return pc.lf.UnmarshalCaddyfile(d.NewFromNextSegment(), &amp;lifecycler.CaddyfileInfo{
+                                ModuleID:           []string{"point-c", "net"},
+                                Raw:                &amp;pc.NetworksRaw,
+                                SubModuleSpecifier: "type",
+                        })
+                }</span> else<span class="cov8" title="1"> if v := d.Val(); v == "netops" </span><span class="cov8" title="1">{
+                        return pc.ops.UnmarshalCaddyfile(d.NewFromNextSegment(), &amp;lifecycler.CaddyfileInfo{
+                                ModuleID:           []string{"point-c", "op"},
+                                Raw:                &amp;pc.NetOps,
+                                SubModuleSpecifier: "op",
+                        })
+                }</span> else<span class="cov8" title="1"> {
+                        return fmt.Errorf("unrecognized verb %q", v)
+                }</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">// Package rand contains a Caddy handler that allows random data to be returned.
+package rand
+
+import (
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile"
+        "github.com/caddyserver/caddy/v2/modules/caddyhttp"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "io"
+        "math/rand"
+        "net/http"
+        "strconv"
+        "time"
+)
+
+func init() <span class="cov8" title="1">{
+        caddyreg.R[*Rand]()
+        httpcaddyfile.RegisterHandlerDirective("rand", func(httpcaddyfile.Helper) (caddyhttp.MiddlewareHandler, error) </span><span class="cov8" title="1">{ return new(Rand), nil }</span>)
+}
+
+var (
+        _ caddy.Module                = (*Rand)(nil)
+        _ caddyhttp.MiddlewareHandler = (*Rand)(nil)
+        _ caddyfile.Unmarshaler       = (*Rand)(nil)
+)
+
+// Rand struct represents the custom Caddy HTTP handler for generating random data.
+type Rand struct{}
+
+// UnmarshalCaddyfile implements [caddyfile.Unmarshaler].
+func (r *Rand) UnmarshalCaddyfile(*caddyfile.Dispenser) error <span class="cov8" title="1">{ return nil }</span>
+
+// CaddyModule implemnts [caddy.Module].
+func (r *Rand) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[Rand, *Rand]("http.handlers.rand")
+}</span>
+
+// ServeHTTP handles sending random data to the client. The following headers can be optionally set to modify the generation of data:
+// - `Rand-Seed`: int64 seed value for the random data generator.
+// - `Rand-Size`: int64 size in bytes of data to generate. A value less than zero represents an infinite stream.
+func (r *Rand) ServeHTTP(resp http.ResponseWriter, req *http.Request, _ caddyhttp.Handler) (err error) <span class="cov8" title="1">{
+        if err = req.Body.Close(); err == nil </span><span class="cov8" title="1">{
+                if h := NewHeaderValues(req.Header); h.Size() &lt; 0 </span><span class="cov8" title="1">{
+                        _, err = io.Copy(resp, NewRand(h.Seed()))
+                }</span> else<span class="cov8" title="1"> {
+                        _, err = io.Copy(resp, io.LimitReader(NewRand(h.Seed()), h.Size()))
+                }</span>
+        }
+        <span class="cov8" title="1">return</span>
+}
+
+// NewRand function creates a new random data generator.
+var NewRand = func(seed int64) io.Reader <span class="cov8" title="1">{ return rand.New(rand.NewSource(seed)) }</span>
+
+type (
+        // HeaderValues struct holds the seed and size values extracted from headers.
+        HeaderValues struct {
+                seed HeaderValue[HeaderSeed]
+                size HeaderValue[HeaderSize]
+        }
+        HeaderValue[K HeaderKey] int64
+)
+
+// NewHeaderValues creates a new [HeaderValues] instance from HTTP headers.
+func NewHeaderValues(headers http.Header) *HeaderValues <span class="cov8" title="1">{
+        var h HeaderValues
+        h.seed.GetValue(headers)
+        h.size.GetValue(headers)
+        return &amp;h
+}</span>
+
+// Seed returns the seed value.
+func (h *HeaderValues) Seed() int64 <span class="cov8" title="1">{ return int64(h.seed) }</span>
+
+// Size returns the size value
+func (h *HeaderValues) Size() int64 <span class="cov8" title="1">{ return int64(h.size) }</span>
+
+// GetValue extracts a value from the HTTP headers.
+func (h *HeaderValue[K]) GetValue(headers http.Header) <span class="cov8" title="1">{
+        var k K
+        *h = HeaderValue[K](k.Default())
+        n, err := strconv.ParseInt(headers.Get(k.Key()), 10, 64)
+        if err == nil </span><span class="cov8" title="1">{
+                *h = HeaderValue[K](n)
+        }</span>
+}
+
+type (
+        HeaderSeed struct{}
+        HeaderSize struct{}
+        HeaderKey  interface {
+                Key() string
+                Default() int64
+        }
+)
+
+var nowSrc = time.Now
+
+// Key returns `Rand-Seed`.
+func (HeaderSeed) Key() string <span class="cov8" title="1">{ return "Rand-Seed" }</span>
+
+// Default returns the current unix micro time.
+func (HeaderSeed) Default() int64 <span class="cov8" title="1">{ return nowSrc().UnixMicro() }</span>
+
+// Key return `Rand-Size`.
+func (HeaderSize) Key() string <span class="cov8" title="1">{ return "Rand-Size" }</span>
+
+// Default returns -1.
+func (HeaderSize) Default() int64 <span class="cov8" title="1">{ return -1 }</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">// Package stub_listener is a Caddy network that prevents caddy from listening on the host.
+package stub_listener
+
+import (
+        "context"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/point-c/caddy/pkg/channel-listener"
+        "net"
+)
+
+// NetworkStubName is the matcher for the network protocol. The ':' suffix is required.
+const NetworkStubName = "stub:"
+
+func init() <span class="cov8" title="1">{
+        caddy.RegisterNetwork(NetworkStubName, StubListener)
+}</span>
+
+// StubListener creates a stub network listener. This listener does not accept
+// actual network connections but instead blocks on Accept calls until Close is called.
+// It can be used as a base listener when only tunnel listeners are required.
+func StubListener(_ context.Context, _, addr string, _ net.ListenConfig) (any, error) <span class="cov8" title="1">{
+        return channel_listener.New(make(&lt;-chan net.Conn), stubAddr(addr)), nil
+}</span>
+
+// stubAddr implements [net.Addr] for [StubListener].
+type stubAddr string
+
+// Network always returns "stub".
+func (stubAddr) Network() string <span class="cov8" title="1">{ return "stub" }</span>
+
+// String return [stubAddr] as a string.
+func (d stubAddr) String() string <span class="cov8" title="1">{ return string(d) }</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">// Package sysnet is a point-c network for the host network.
+package sysnet
+
+import (
+        "context"
+        "errors"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/pkg/caddyreg"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "io"
+        "net"
+)
+
+var (
+        _ caddy.Module          = (*Sysnet)(nil)
+        _ caddy.Provisioner     = (*Sysnet)(nil)
+        _ caddy.CleanerUpper    = (*Sysnet)(nil)
+        _ caddyfile.Unmarshaler = (*Sysnet)(nil)
+        _ point_c.Network       = (*Sysnet)(nil)
+        _ point_c.Net           = (*Sysnet)(nil)
+)
+
+func init() <span class="cov8" title="1">{ caddyreg.R[*Sysnet]() }</span>
+
+// Sysnet is a point-c network that can dial and listen on the host system.
+type Sysnet struct {
+        Hostname configvalues.Hostname   `json:"hostname"`
+        DialAddr configvalues.ResolvedIP `json:"dial-addr"`
+        Local    configvalues.ResolvedIP `json:"local"`
+        ctx      context.Context
+        cancel   context.CancelFunc
+}
+
+// Provision implements [caddy.Provision].
+func (s *Sysnet) Provision(c caddy.Context) error <span class="cov8" title="1">{
+        s.ctx, s.cancel = context.WithCancel(c)
+        return nil
+}</span>
+
+// Cleanup implements [caddy.CleanerUpper].
+func (s *Sysnet) Cleanup() error <span class="cov8" title="1">{ s.cancel(); return nil }</span>
+
+// LocalAddr returns the address this module is configured with.
+func (s *Sysnet) LocalAddr() net.IP <span class="cov8" title="1">{ return s.Local.Value() }</span>
+
+// Start implements [Network]. Is registers this module with the given hostname.
+func (s *Sysnet) Start(fn point_c.RegisterFunc) error <span class="cov8" title="1">{ return fn(s.Hostname.Value(), s) }</span>
+
+// CaddyModule implements [caddy.Module].
+func (s *Sysnet) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddyreg.Info[Sysnet, *Sysnet]("point-c.net.system")
+}</span>
+
+// UnmarshalCaddyfile implements [caddyfule.Unmarshaler].
+//
+//        point-c {
+//          system &lt;network name&gt; &lt;dial ip or hostname&gt; &lt;local ip or hostname&gt;
+//        }
+func (s *Sysnet) UnmarshalCaddyfile(d *caddyfile.Dispenser) (err error) <span class="cov8" title="1">{
+        unmarshalers := []func(*caddyfile.Dispenser) error{
+                s.Hostname.UnmarshalCaddyfile,
+                s.DialAddr.UnmarshalCaddyfile,
+                s.Local.UnmarshalCaddyfile,
+        }
+
+        for d.Next() </span><span class="cov8" title="1">{
+                for len(unmarshalers) &gt; 0 &amp;&amp; d.NextArg() </span><span class="cov8" title="1">{
+                        if v := d.Val(); v == "" || v == "system" </span><span class="cov8" title="1">{
+                                continue</span>
+                        } else<span class="cov8" title="1"> if err := unmarshalers[0](d); err != nil </span><span class="cov8" title="1">{
+                                return err
+                        }</span>
+                        <span class="cov8" title="1">unmarshalers = unmarshalers[1:]</span>
+                }
+        }
+
+        <span class="cov8" title="1">for i := range unmarshalers </span><span class="cov8" title="1">{
+                switch i </span>{
+                case 0:<span class="cov8" title="1">
+                        err = errors.Join(err, errors.New("local address not set"))</span>
+                case 1:<span class="cov8" title="1">
+                        err = errors.Join(err, errors.New("dial address not set"))</span>
+                case 2:<span class="cov8" title="1">
+                        err = errors.Join(err, errors.New("hostname not set"))</span>
+                }
+        }
+        <span class="cov8" title="1">return</span>
+}
+
+// Listen listens on the given address using TCP.
+func (s *Sysnet) Listen(addr *net.TCPAddr) (net.Listener, error) <span class="cov8" title="1">{
+        return CaddyListen[net.Listener](s.ctx, addr)
+}</span>
+
+// ListenPacket listens on the given address using UDP.
+func (s *Sysnet) ListenPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        return CaddyListen[net.PacketConn](s.ctx, addr)
+}</span>
+
+// CaddyListen helps with listening on an address using Caddy's method.
+// The listener is type asserted to T. An error will be returned if the assertion fails.
+func CaddyListen[T any](ctx context.Context, addr net.Addr) (v T, err error) <span class="cov8" title="1">{
+        var na caddy.NetworkAddress
+        na, err = caddy.ParseNetworkAddress(addr.Network() + "/" + addr.String())
+        if err != nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">var ln any
+        ln, err = na.Listen(ctx, 0, net.ListenConfig{})
+        if err != nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">l, ok := ln.(T)
+        if !ok </span><span class="cov8" title="1">{
+                err = errors.New("invalid listener type")
+                if cl, ok := ln.(io.Closer); ok </span><span class="cov8" title="1">{
+                        err = errors.Join(err, cl.Close())
+                }</span>
+                <span class="cov8" title="1">return</span>
+        }
+        <span class="cov8" title="1">return l, nil</span>
+}
+
+// SysDialer allows dialing TCP and UDP connections on the system.
+type SysDialer struct {
+        ctx   context.Context
+        local net.IP
+        port  uint16
+}
+
+// Dialer returns a [SysDialer] ready to dial on the given address and port.
+func (s *Sysnet) Dialer(_ net.IP, port uint16) point_c.Dialer <span class="cov8" title="1">{
+        return &amp;SysDialer{ctx: s.ctx, local: s.DialAddr.Value(), port: port}
+}</span>
+
+// Dial dials the given address using TCP.
+func (s *SysDialer) Dial(ctx context.Context, addr *net.TCPAddr) (net.Conn, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithCancel(ctx)
+        context.AfterFunc(s.ctx, cancel)
+        return (&amp;net.Dialer{LocalAddr: &amp;net.TCPAddr{IP: s.local, Port: int(s.port)}}).DialContext(ctx, "tcp", addr.String())
+}</span>
+
+// DialPacket dials the given address using UDP.
+func (s *SysDialer) DialPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        ln, err := (&amp;net.Dialer{LocalAddr: &amp;net.UDPAddr{IP: s.local, Port: int(s.port)}}).DialContext(s.ctx, "udp", addr.String())
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">return ln.(net.PacketConn), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">// Package wg is a point-c network for a WireGuard tunnel.
+package wg
+
+import (
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/module/wg/internal"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "github.com/point-c/wgapi/wgconfig"
+)
+
+var (
+        _ caddy.Module       = (*Client)(nil)
+        _ caddy.Provisioner  = (*Client)(nil)
+        _ caddy.CleanerUpper = (*Client)(nil)
+        _ pointc.Network     = (*Client)(nil)
+)
+
+func init() <span class="cov8" title="1">{
+        caddy.RegisterModule(new(Client))
+}</span>
+
+func (*Client) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddy.ModuleInfo{
+                ID:  "point-c.net.wgclient",
+                New: func() caddy.Module </span><span class="cov8" title="1">{ return new(Client) }</span>,
+        }
+}
+
+// Client is a basic wireguard client.
+type (
+        Client struct {
+                Name      configvalues.Hostname     `json:"name"`
+                Endpoint  configvalues.UDPAddr      `json:"endpoint"`
+                IP        configvalues.IP           `json:"ip"`
+                Private   configvalues.PrivateKey   `json:"private"`
+                Public    configvalues.PublicKey    `json:"public"`
+                Preshared configvalues.PresharedKey `json:"preshared"`
+                wg        internal.Wg
+        }
+)
+
+// UnmarshalCaddyfile unmarshals a config in caddyfile form.
+//
+//        {
+//          point-c {
+//            wgclient &lt;name&gt; {
+//              ip &lt;tunnel ip&gt;
+//              endpoint &lt;server address/ip&gt;
+//              private &lt;client private key&gt;
+//              public &lt;server public key&gt;
+//              shared &lt;shared key&gt;
+//          }
+//        }
+func (c *Client) UnmarshalCaddyfile(d *caddyfile.Dispenser) (err error) <span class="cov8" title="1">{
+        return c.wg.UnmarshalCaddyfile(d, c.Name.UnmarshalCaddyfile, internal.CaddyfileKeyValues{
+                "ip":       c.IP.UnmarshalCaddyfile,
+                "endpoint": c.Endpoint.UnmarshalCaddyfile,
+                "private":  c.Private.UnmarshalCaddyfile,
+                "public":   c.Public.UnmarshalCaddyfile,
+                "shared":   c.Preshared.UnmarshalCaddyfile,
+        })
+}</span>
+
+func (c *Client) Start(fn pointc.RegisterFunc) error <span class="cov8" title="1">{
+        cfg := wgconfig.Client{
+                Private:   c.Private.Value(),
+                Public:    c.Public.Value(),
+                PreShared: c.Preshared.Value(),
+                Endpoint:  *c.Endpoint.Value(),
+        }
+        cfg.DefaultPersistentKeepAlive()
+        cfg.AllowAllIPs()
+        return c.wg.Start(fn, map[string]*internal.Net{c.Name.Value(): {IP: c.IP.Value()}}, &amp;cfg)
+}</span>
+
+func (c *Client) Cleanup() error                    <span class="cov8" title="1">{ return c.wg.Cleanup() }</span>
+func (c *Client) Provision(ctx caddy.Context) error <span class="cov8" title="1">{ return c.wg.Provision(ctx) }</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package internal
+
+import (
+        "context"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/wg"
+        "golang.zx2c4.com/wireguard/conn"
+        "net"
+)
+
+type (
+        Dialer   struct{ WgDialer }
+        WgDialer interface {
+                DialTCP(ctx context.Context, addr *net.TCPAddr) (net.Conn, error)
+                DialUDP(addr *net.UDPAddr) (net.PacketConn, error)
+        }
+        WgNet interface {
+                Listen(addr *net.TCPAddr) (net.Listener, error)
+                ListenPacket(addr *net.UDPAddr) (net.PacketConn, error)
+                Dialer(laddr net.IP, port uint16) *wg.Dialer
+        }
+)
+
+func (c *Dialer) Dial(ctx context.Context, addr *net.TCPAddr) (net.Conn, error) <span class="cov8" title="1">{
+        return c.DialTCP(ctx, addr)
+}</span>
+
+func (c *Dialer) DialPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        return c.DialUDP(addr)
+}</span>
+
+type Net struct {
+        Net WgNet
+        IP  net.IP
+}
+
+func (c *Net) Listen(addr *net.TCPAddr) (net.Listener, error) <span class="cov8" title="1">{ return c.Net.Listen(addr) }</span>
+func (c *Net) LocalAddr() net.IP                              <span class="cov8" title="1">{ return c.IP }</span>
+func (c *Net) ListenPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        return c.Net.ListenPacket(addr)
+}</span>
+func (c *Net) Dialer(laddr net.IP, port uint16) pointc.Dialer <span class="cov8" title="1">{
+        return &amp;Dialer{c.Net.Dialer(laddr, port)}
+}</span>
+
+type TestBind struct{}
+
+func (TestBind) Send(bufs [][]byte, ep conn.Endpoint) error    <span class="cov8" title="1">{ return nil }</span>
+func (TestBind) ParseEndpoint(s string) (conn.Endpoint, error) <span class="cov8" title="1">{ return nil, nil }</span>
+func (TestBind) BatchSize() int                                <span class="cov8" title="1">{ return 0 }</span>
+func (TestBind) Close() error                                  <span class="cov8" title="1">{ return nil }</span>
+func (TestBind) SetMark(uint32) error                          <span class="cov8" title="1">{ return nil }</span>
+func (TestBind) Open(uint16) (fns []conn.ReceiveFunc, actualPort uint16, err error) <span class="cov8" title="1">{
+        return nil, 0, nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package internal
+
+import (
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/wg"
+        "github.com/point-c/wgapi"
+        "github.com/point-c/wgevents"
+        "go.mrchanchal.com/zaphandler"
+        "io"
+        "log/slog"
+)
+
+type Wg struct {
+        Wg     io.Closer
+        Logger *slog.Logger
+}
+
+type (
+        CaddyfileKeyValues   map[string]UnmarshalCaddyfileFn
+        UnmarshalCaddyfileFn func(*caddyfile.Dispenser) error
+)
+
+func (w *Wg) UnmarshalCaddyfile(d *caddyfile.Dispenser, name UnmarshalCaddyfileFn, m CaddyfileKeyValues) (err error) <span class="cov8" title="1">{
+        for d.Next() </span><span class="cov8" title="1">{
+                err = name(d)
+                for nesting := d.Nesting(); d.NextBlock(nesting); </span><span class="cov8" title="1">{
+                        if err != nil </span><span class="cov8" title="1">{
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">key := d.Val()
+                        if !d.NextArg() </span><span class="cov8" title="1">{
+                                return d.ArgErr()
+                        }</span>
+
+                        <span class="cov8" title="1">value, ok := m[key]
+                        if !ok </span><span class="cov8" title="1">{
+                                return fmt.Errorf("unrecognized option %q", key)
+                        }</span>
+                        <span class="cov8" title="1">err = value(d)</span>
+                }
+        }
+        <span class="cov8" title="1">return</span>
+}
+
+func UnmarshalCaddyfileNesting[T any](s *[]*T, fn func(*T) (UnmarshalCaddyfileFn, CaddyfileKeyValues)) UnmarshalCaddyfileFn <span class="cov8" title="1">{
+        return func(d *caddyfile.Dispenser) (err error) </span><span class="cov8" title="1">{
+                var v T
+                name, m := fn(&amp;v)
+                err = name(d)
+                for nesting := d.Nesting(); d.NextBlock(nesting); </span><span class="cov8" title="1">{
+                        if err != nil </span><span class="cov8" title="1">{
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">key := d.Val()
+                        if !d.NextArg() </span><span class="cov8" title="1">{
+                                return d.ArgErr()
+                        }</span>
+
+                        <span class="cov8" title="1">value, ok := m[key]
+                        if !ok </span><span class="cov8" title="1">{
+                                return fmt.Errorf("unrecognized option %q", key)
+                        }</span>
+                        <span class="cov8" title="1">err = value(d)</span>
+                }
+
+                <span class="cov8" title="1">if err == nil </span><span class="cov8" title="1">{
+                        *s = append(*s, &amp;v)
+                }</span>
+                <span class="cov8" title="1">return</span>
+        }
+}
+
+func (w *Wg) Cleanup() error <span class="cov8" title="1">{ return w.Wg.Close() }</span>
+
+func (w *Wg) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        w.Logger = slog.New(zaphandler.New(ctx.Logger()))
+        return nil
+}</span>
+
+func (w *Wg) Start(fn pointc.RegisterFunc, m map[string]*Net, cfg wgapi.Configurable) (err error) <span class="cov8" title="1">{
+        for k, v := range m </span><span class="cov8" title="1">{
+                if err := fn(k, v); err != nil </span><span class="cov8" title="1">{
+                        return err
+                }</span>
+        }
+
+        <span class="cov8" title="1">var n *wg.Net
+        w.Wg, err = wg.New(
+                wg.OptionConfig(cfg),
+                wg.OptionLogger(wgevents.Events(func(e wgevents.Event) </span><span class="cov8" title="1">{ e.Slog(w.Logger) }</span>)),
+                wg.OptionNetDevice(&amp;n),
+        )
+
+        <span class="cov8" title="1">if err == nil </span><span class="cov8" title="1">{
+                for _, v := range m </span><span class="cov8" title="1">{
+                        v.Net = n
+                }</span>
+        }
+        <span class="cov8" title="1">return</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package wg
+
+import (
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "github.com/point-c/caddy/module/wg/internal"
+        "github.com/point-c/caddy/pkg/configvalues"
+        "github.com/point-c/wgapi/wgconfig"
+)
+
+var (
+        _ caddy.Module       = (*Server)(nil)
+        _ caddy.Provisioner  = (*Server)(nil)
+        _ caddy.CleanerUpper = (*Server)(nil)
+        _ pointc.Network     = (*Server)(nil)
+)
+
+func init() <span class="cov8" title="1">{
+        caddy.RegisterModule(new(Server))
+}</span>
+
+func (*Server) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddy.ModuleInfo{
+                ID:  "point-c.net.wgserver",
+                New: func() caddy.Module </span><span class="cov8" title="1">{ return new(Server) }</span>,
+        }
+}
+
+// Server is a basic wireguard server.
+type (
+        Server struct {
+                Name       configvalues.Hostname   `json:"hostname"`
+                IP         configvalues.IP         `json:"ip"`
+                ListenPort configvalues.Port       `json:"listen-port"`
+                Private    configvalues.PrivateKey `json:"private"`
+                Peers      []*ServerPeer           `json:"peers"`
+                wg         internal.Wg
+        }
+        ServerPeer struct {
+                Name         configvalues.Hostname     `json:"hostname"`
+                Public       configvalues.PublicKey    `json:"public"`
+                PresharedKey configvalues.PresharedKey `json:"preshared"`
+                IP           configvalues.IP           `json:"ip"`
+        }
+)
+
+// UnmarshalCaddyfile unmarshals a config in caddyfile form.
+//
+//                {
+//                  point-c {
+//                    wgserver &lt;name&gt; {
+//                      ip &lt;server ip&gt;
+//                      port &lt;server port to listen on&gt;
+//                      private &lt;server private key&gt;
+//                  peer &lt;name&gt; {
+//                      ip &lt;client ip&gt;
+//                          public &lt;client public key&gt;
+//                          shared &lt;shared key&gt;
+//                    }
+//                    }
+//                }
+func (c *Server) UnmarshalCaddyfile(d *caddyfile.Dispenser) (err error) <span class="cov8" title="1">{
+        return c.wg.UnmarshalCaddyfile(d, c.Name.UnmarshalCaddyfile, internal.CaddyfileKeyValues{
+                "ip":      c.IP.UnmarshalCaddyfile,
+                "port":    c.ListenPort.UnmarshalCaddyfile,
+                "private": c.Private.UnmarshalCaddyfile,
+                "peer": internal.UnmarshalCaddyfileNesting[ServerPeer](&amp;c.Peers, func(s *ServerPeer) (internal.UnmarshalCaddyfileFn, internal.CaddyfileKeyValues) </span><span class="cov8" title="1">{
+                        return s.Name.UnmarshalCaddyfile, internal.CaddyfileKeyValues{
+                                "ip":     s.IP.UnmarshalCaddyfile,
+                                "public": s.Public.UnmarshalCaddyfile,
+                                "shared": s.PresharedKey.UnmarshalCaddyfile,
+                        }
+                }</span>),
+        })
+}
+
+func (c *Server) Start(fn pointc.RegisterFunc) error <span class="cov8" title="1">{
+        m := map[string]*internal.Net{c.Name.Value(): {IP: c.IP.Value()}}
+
+        cfg := wgconfig.Server{
+                Private:    c.Private.Value(),
+                ListenPort: c.ListenPort.Value(),
+        }
+
+        for _, peer := range c.Peers </span><span class="cov8" title="1">{
+                if _, ok := m[peer.Name.Value()]; ok </span><span class="cov8" title="1">{
+                        return fmt.Errorf("hostname %q already declared in config", peer.Name.Value())
+                }</span>
+                <span class="cov8" title="1">cfg.AddPeer(peer.Public.Value(), peer.PresharedKey.Value(), peer.IP.Value())
+                m[peer.Name.Value()] = &amp;internal.Net{IP: peer.IP.Value()}</span>
+        }
+        <span class="cov8" title="1">return c.wg.Start(fn, m, &amp;cfg)</span>
+}
+
+func (c *Server) Cleanup() error                    <span class="cov8" title="1">{ return c.wg.Cleanup() }</span>
+func (c *Server) Provision(ctx caddy.Context) error <span class="cov8" title="1">{ return c.wg.Provision(ctx) }</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">// Package caddyreg contains basic helpers to assist with creating Caddy modules.
+package caddyreg
+
+import (
+        "github.com/caddyserver/caddy/v2"
+        "strings"
+)
+
+// R registers the provided caddy module.
+func R[T caddy.Module]() <span class="cov8" title="1">{ caddy.RegisterModule(*new(T)) }</span>
+
+// Info helps generate the [caddy.ModuleInfo] by automatically filling in the [caddy.ModuleInfo.New] field.
+// The id parameter is set to the ID field of the [caddy.ModuleInfo].
+func Info[T any, I interface {
+        *T
+        caddy.Module
+}](id ...string) caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddy.ModuleInfo{ID: caddy.ModuleID(strings.Join(id, ".")), New: func() caddy.Module </span><span class="cov8" title="1">{ return (any(new(T))).(caddy.Module) }</span>}
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">// Package channel_listener contains a listener that is able to pass arbitrary connections through a channel.
+package channel_listener
+
+import (
+        "net"
+        "sync/atomic"
+)
+
+// Listener is an implementation of a network listener that accepts connections
+// from a channel. This allows for a flexible way to handle incoming connections.
+type Listener struct {
+        addr net.Addr        // addr represents the network address of the listener.
+        c    &lt;-chan net.Conn // c is the incoming [net.Conn]s.
+        done chan struct{}   // done is used to signal the closing of the listener.
+
+        // closeErr safely stores the error that occurs upon closing the listener.
+        // Only the error from the first call to [Listener.CloseWithErr] will be set.
+        // [Listener.CloseWithErr] will set the error to [net.ErrClosed] if called with nil.
+        closeErr atomic.Pointer[error]
+}
+
+// New creates a new instance of Listener.
+// [net.Conn] from the channel in are passed to [Listener.Accept] calls.
+// addr is passed through to [Listener.Addr].
+func New(in &lt;-chan net.Conn, addr net.Addr) *Listener <span class="cov8" title="1">{
+        cl := &amp;Listener{
+                c:    in,
+                done: make(chan struct{}),
+                addr: addr,
+        }
+        return cl
+}</span>
+
+// Accept waits for and returns the next connection from the channel.
+// If the listener is closed, it returns the error used to close.
+func (d *Listener) Accept() (net.Conn, error) <span class="cov8" title="1">{
+        for </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-d.done:<span class="cov8" title="1">
+                        // If the listener is closed, return the error stored in closeErr.
+                        return nil, *d.closeErr.Load()</span>
+                case c, ok := &lt;-d.c:<span class="cov8" title="1">
+                        // Retrieve the next connection from the channel.
+                        if !ok </span><span class="cov8" title="1">{
+                                // If the channel is closed, close listener and return the error
+                                d.Close()
+                                return nil, *d.closeErr.Load()
+                        }</span>
+                        <span class="cov8" title="1">return c, nil</span>
+                }
+        }
+}
+
+// Close closes the listener and signals any goroutines in [Listener.Accept] to stop waiting.
+// It calls [Listener.CloseWithErr] with nil.
+func (d *Listener) Close() error <span class="cov8" title="1">{ return d.CloseWithErr(nil) }</span>
+
+// CloseWithErr allows closing the listener with a specific error.
+// This error will be returned by [Listener.Accept] when the listener is closed.
+// Only the error from the first time this is called will be returned.
+// If the passed err is nil, the error used to close is [net.ErrClosed].
+func (d *Listener) CloseWithErr(err error) error <span class="cov8" title="1">{
+        if err == nil </span><span class="cov8" title="1">{
+                err = net.ErrClosed
+        }</span>
+        <span class="cov8" title="1">if d.closeErr.CompareAndSwap(nil, &amp;err) </span><span class="cov8" title="1">{
+                close(d.done)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Addr returns the address of the listener
+func (d *Listener) Addr() net.Addr <span class="cov8" title="1">{ return d.addr }</span>
+
+// Done returns a channel that's closed when the listener is closed.
+func (d *Listener) Done() &lt;-chan struct{} <span class="cov8" title="1">{ return d.done }</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package configvalues
+
+import (
+        "encoding/json"
+        "fmt"
+        "github.com/caddyserver/caddy/v2/caddyconfig"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile"
+)
+
+type caddyfileUnmarshaler[T any] interface {
+        *T
+        caddyfile.Unmarshaler
+}
+
+// CaddyfileUnmarshaler returns a function that unmarshals Caddyfile configuration into a specific type.
+// It works with types T whose pointer implements the [caddyfile.Unmarshaler] interface.
+// The function handles both the initialization of a new configuration object and the resumption
+// of a partially-unmarshaled configuration. This is useful if the [caddyfile.App] manages a list of submodules
+// and whose [caddyfile.Unmarshaler] will mainly just append to that list.
+func CaddyfileUnmarshaler[T any, TP caddyfileUnmarshaler[T]](name string) func(d *caddyfile.Dispenser, resume any) (any, error) <span class="cov8" title="1">{
+        return func(d *caddyfile.Dispenser, resume any) (any, error) </span><span class="cov8" title="1">{
+                var v T
+                // If there is an existing configuration to resume from, try to unmarshal it.
+                if resume != nil </span><span class="cov8" title="1">{
+                        j, ok := resume.(httpcaddyfile.App)
+                        if !ok </span><span class="cov8" title="1">{
+                                // Type assertion failed
+                                return nil, fmt.Errorf("not a %T", j)
+                        }</span> else<span class="cov8" title="1"> if j.Name != name </span><span class="cov8" title="1">{
+                                // Path mismatch, somehow resuming mismatched configs
+                                return nil, fmt.Errorf("expected app with name %q, got %q", name, j.Name)
+                        }</span>
+
+                        // Unmarshal the JSON data into the configuration object.
+                        <span class="cov8" title="1">if err := json.Unmarshal(j.Value, &amp;v); err != nil </span><span class="cov8" title="1">{
+                                return nil, err
+                        }</span>
+                }
+
+                // Unmarshal the Caddyfile data into the configuration object.
+                // Generic parameters ensure that the pointer of T implements [caddyfile.CaddyfileUnmarshaler].
+                <span class="cov8" title="1">if err := any(&amp;v).(caddyfile.Unmarshaler).UnmarshalCaddyfile(d); err != nil </span><span class="cov8" title="1">{
+                        return nil, err
+                }</span>
+
+                // Return the configuration wrapped in a [httpcaddyfile.App].
+                <span class="cov8" title="1">return httpcaddyfile.App{Name: name, Value: caddyconfig.JSON(&amp;v, nil)}, nil</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package configvalues
+
+import (
+        "encoding"
+        "encoding/json"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "strconv"
+        "sync"
+)
+
+type (
+        // Value is an interface for types that can unmarshal text and return a value.
+        Value[V any] interface {
+                encoding.TextUnmarshaler
+                Value() V
+                Reset()
+        }
+
+        valueConstraint[V, T any] interface {
+                *T
+                Value[V]
+        }
+
+        // CaddyTextUnmarshaler is a generic struct for unmarshaling text into a value.
+        // It stores the unmarshaled value and the original text representation.
+        CaddyTextUnmarshaler[V, T any, TP valueConstraint[V, T]] struct {
+                value    T
+                set      bool
+                original string
+        }
+)
+
+// MarshalText marshals the CaddyTextUnmarshaler back to text.
+// It returns the original text representation.
+func (c CaddyTextUnmarshaler[V, T, TP]) MarshalText() (text []byte, err error) <span class="cov8" title="1">{
+        return []byte(c.original), nil
+}</span>
+
+var caddyReplacer = sync.OnceValue(caddy.NewReplacer)
+
+// UnmarshalText unmarshals text into the [CaddyTextUnmarshaler]'s value.
+// It uses Caddy's replacer for variable expansion in the text before unmarshaling.
+// The value and the stored text are reset when this is called, even if unmarshalling fails.
+func (c *CaddyTextUnmarshaler[V, T, TP]) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        c.original = string(text)
+        v := any(&amp;c.value).(Value[V])
+        v.Reset()
+        text = []byte(caddyReplacer().ReplaceAll(c.original, ""))
+        err := any(&amp;c.value).(encoding.TextUnmarshaler).UnmarshalText(text)
+        c.set = err == nil
+        if !c.set </span><span class="cov8" title="1">{
+                v.Reset()
+        }</span>
+        <span class="cov8" title="1">return err</span>
+}
+
+// MarshalJSON marshals the [CaddyTextUnmarshaler] into JSON.
+// It quotes the text if it's not valid JSON.
+func (c CaddyTextUnmarshaler[V, T, TP]) MarshalJSON() (text []byte, err error) <span class="cov8" title="1">{
+        text = []byte(c.original)
+        if !c.set </span><span class="cov8" title="1">{
+                return []byte("null"), nil
+        }</span> else<span class="cov8" title="1"> if !json.Valid(text) </span><span class="cov8" title="1">{
+                text = []byte(strconv.Quote(string(text)))
+        }</span>
+        <span class="cov8" title="1">return</span>
+}
+
+// UnmarshalJSON unmarshals JSON into the [CaddyTextUnmarshaler]'s value.
+// It handles JSON strings and unmarshals them as text.
+func (c *CaddyTextUnmarshaler[V, T, TP]) UnmarshalJSON(text []byte) error <span class="cov8" title="1">{
+        if string(text) == "null" </span><span class="cov8" title="1">{
+                any(&amp;c.value).(Value[V]).Reset()
+                c.original = "null"
+                return nil
+        }</span> else<span class="cov8" title="1"> if s := ""; json.Unmarshal(text, &amp;s) == nil </span><span class="cov8" title="1">{
+                text = []byte(s)
+        }</span>
+        <span class="cov8" title="1">return c.UnmarshalText(text)</span>
+}
+
+// Value returns the underlying value of the [CaddyTextUnmarshaler].
+func (c *CaddyTextUnmarshaler[V, T, TP]) Value() V <span class="cov8" title="1">{
+        return any(&amp;c.value).(Value[V]).Value()
+}</span>
+
+// UnmarshalCaddyfile reads the next arg as a string and unmarshalls it
+func (c *CaddyTextUnmarshaler[V, T, TP]) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        var s string
+        for s == "" </span><span class="cov8" title="1">{
+                s = d.Val()
+                if s == "" </span><span class="cov8" title="1">{
+                        if !d.NextArg() </span><span class="cov8" title="1">{
+                                return d.ArgErr()
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return c.UnmarshalText([]byte(s))</span>
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package configvalues
+
+import (
+        "bytes"
+        "encoding"
+        "encoding/binary"
+        "errors"
+        "github.com/point-c/wgapi"
+        "golang.org/x/exp/constraints"
+        "net"
+        "strconv"
+        "unsafe"
+)
+
+// ValueBool handles unmarshalling bool values.
+type ValueBool bool
+
+// UnmarshalText parses the bool with [strconv.ParseBool] internally.
+func (b *ValueBool) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        bb, err := strconv.ParseBool(string(text))
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">*b = ValueBool(bb)
+        return nil</span>
+}
+
+// Value returns the underlying bool value of ValueBool.
+func (b *ValueBool) Value() bool <span class="cov8" title="1">{
+        return bool(*b)
+}</span>
+
+// Reset sets the value to false.
+func (b *ValueBool) Reset() <span class="cov8" title="1">{ *b = false }</span>
+
+// ValueString handles unmarshalling string values.
+type ValueString string
+
+// UnmarshalText just sets the value to string(b).
+func (s *ValueString) UnmarshalText(b []byte) error <span class="cov8" title="1">{
+        *s = ValueString(b)
+        return nil
+}</span>
+
+// Value returns the underlying string value of ValueString.
+func (s *ValueString) Value() string <span class="cov8" title="1">{
+        return string(*s)
+}</span>
+
+// Reset sets the value to the empty string
+func (s *ValueString) Reset() <span class="cov8" title="1">{ *s = "" }</span>
+
+// ValueUnsigned is a generic type for unmarshalling an unsigned number.
+// N must be an unsigned type (e.g., uint, uint32).
+type ValueUnsigned[N constraints.Unsigned] struct{ V N }
+
+// UnmarshalText parses the uint with [strconv.ParseUint] internally.
+func (n *ValueUnsigned[N]) UnmarshalText(b []byte) error <span class="cov8" title="1">{
+        var size int
+        switch any(n.V).(type) </span>{
+        // uintptr and uint report -8 with binary.Size
+        case uintptr, uint:<span class="cov8" title="1">
+                size = int(unsafe.Sizeof(n.V))</span>
+        default:<span class="cov8" title="1">
+                size = binary.Size(n.V)</span>
+        }
+
+        <span class="cov8" title="1">i, err := strconv.ParseUint(string(b), 10, size*8)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">n.V = N(i)
+        return nil</span>
+}
+
+// Value returns the underlying unsigned number of ValueUnsigned.
+func (n *ValueUnsigned[N]) Value() N <span class="cov8" title="1">{
+        return n.V
+}</span>
+
+// Reset sets this value to 0.
+func (n *ValueUnsigned[N]) Reset() <span class="cov8" title="1">{ n.V = 0 }</span>
+
+// ValueUDPAddr handles unmarshalling a [net.UDPAddr].
+type ValueUDPAddr net.UDPAddr
+
+// UnmarshalText implements the unmarshaling of text data into a UDP address.
+// It resolves the text using [net.ResolveUDPAddr].
+func (addr *ValueUDPAddr) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        a, err := net.ResolveUDPAddr("udp", string(text))
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">*addr = (ValueUDPAddr)(*a)
+        return nil</span>
+}
+
+// Value returns the underlying net.UDPAddr of ValueUDPAddr.
+func (addr *ValueUDPAddr) Value() *net.UDPAddr <span class="cov8" title="1">{
+        return (*net.UDPAddr)(addr)
+}</span>
+
+// Reset sets this value to an empty UDPAddr.
+func (addr *ValueUDPAddr) Reset() <span class="cov8" title="1">{ *addr = ValueUDPAddr{} }</span>
+
+// ValueIP handles unmarshalling [net.IP].
+type ValueIP net.IP
+
+// UnmarshalText implements the unmarshaling of text data into an IP address.
+// It delegates to the [encoding.TextUnmarshaler] implementation of [net.IP].
+func (ip *ValueIP) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        return ((*net.IP)(ip)).UnmarshalText(text)
+}</span>
+
+// Value returns the underlying net.IP of ValueIP.
+func (ip *ValueIP) Value() net.IP <span class="cov8" title="1">{
+        return net.IP(*ip)
+}</span>
+
+// Reset sets this value to nil.
+func (ip *ValueIP) Reset() <span class="cov8" title="1">{ *ip = nil }</span>
+
+// ValueResolvedIP handles resolving and unmarshalling [net.IP].
+type ValueResolvedIP net.IP
+
+// UnmarshalText implements the resolving of a hostname into an IP address.
+// It delegates to the [encoding.TextUnmarshaler] implementation of [net.IP].
+// If the host has multiple IP addresses, the first one is used.
+func (ip *ValueResolvedIP) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        ips, err := net.LookupIP(string(text))
+        if err != nil || len(ips) == 0 </span><span class="cov8" title="1">{
+                return errors.Join(err, &amp;net.DNSError{Err: "no ip for host found", Name: string(text), IsNotFound: true})
+        }</span>
+        <span class="cov8" title="1">*ip = ValueResolvedIP(ips[0])
+        return nil</span>
+}
+
+// Value returns the underlying net.IP that was resolved.
+func (ip *ValueResolvedIP) Value() net.IP <span class="cov8" title="1">{ return net.IP(*ip) }</span>
+
+// Reset sets this value to nil.
+func (ip *ValueResolvedIP) Reset() <span class="cov8" title="1">{ *ip = nil }</span>
+
+// ValuePair represents a structured combination of `&lt;value&gt;:&lt;value&gt;` pairs.
+type ValuePair[V any, T any, TP valueConstraint[V, T]] struct {
+        left, right CaddyTextUnmarshaler[V, T, TP]
+}
+
+// UnmarshalText unmarshals a `&lt;value&gt;:&lt;value&gt;` pair.
+func (pp *ValuePair[V, T, TP]) UnmarshalText(b []byte) error <span class="cov8" title="1">{
+        left, right, ok := bytes.Cut(b, []byte{':'})
+        if !ok </span><span class="cov8" title="1">{
+                return errors.New("not a pair value")
+        }</span>
+        <span class="cov8" title="1">return errors.Join(pp.left.UnmarshalText(left), pp.right.UnmarshalText(right))</span>
+}
+
+// Value returns the pair's base values.
+func (pp *ValuePair[V, T, TP]) Value() *PairValue[V] <span class="cov8" title="1">{
+        return &amp;PairValue[V]{
+                Left:  pp.left.Value(),
+                Right: pp.right.Value(),
+        }
+}</span>
+
+// Reset resets the pair values to their zero values.
+func (pp *ValuePair[V, T, TP]) Reset() <span class="cov8" title="1">{
+        for _, e := range []*CaddyTextUnmarshaler[V, T, TP]{&amp;pp.left, &amp;pp.right} </span><span class="cov8" title="1">{
+                *e = CaddyTextUnmarshaler[V, T, TP]{}
+        }</span>
+}
+
+type valueKey[K wgapi.PrivateKey | wgapi.PublicKey | wgapi.PresharedKey] struct{ K K }
+
+func (wgk *valueKey[K]) UnmarshalText(text []byte) error <span class="cov8" title="1">{
+        return any(&amp;wgk.K).(encoding.TextUnmarshaler).UnmarshalText(text)
+}</span>
+
+func (wgk *valueKey[K]) Value() K <span class="cov8" title="1">{
+        return wgk.K
+}</span>
+
+func (wgk *valueKey[K]) Reset() <span class="cov8" title="1">{ *wgk = valueKey[K]{} }</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">// Package lifecycler helps Caddy modules manage the life cycle of submodules.
+package lifecycler
+
+import (
+        "encoding/json"
+        "errors"
+        "fmt"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "reflect"
+        "strings"
+)
+
+var (
+        _ json.Unmarshaler   = (*LifeCycler[any])(nil)
+        _ json.Marshaler     = (*LifeCycler[any])(nil)
+        _ caddy.CleanerUpper = (*LifeCycler[any])(nil)
+)
+
+type (
+        // LifeCycler assists with loading submodules and maintaining their lifecycle.
+        LifeCycler[T any] struct {
+                V       T                 // Value passed to submodules
+                Modules []LifeCyclable[T] // Unstarted submodules
+                Started []LifeCyclable[T] // Started submodules
+        }
+        // ProvisionInfo is used to help with caddy provisioning.
+        ProvisionInfo struct {
+                StructPointer any                // Pointer to the struct to load config into
+                FieldName     string             // Name of the field that config will be loaded into
+                Raw           *[]json.RawMessage // Pointer to the array that config will be loaded into
+        }
+        // CaddyfileInfo is used to help unmarshal a caddyfile.
+        CaddyfileInfo struct {
+                ModuleID           []string              // module.id.path. with dot at end if required
+                Raw                *[]json.RawMessage    // Where the raw config of submodules will be appended to
+                SubModuleSpecifier string                // The specifier used by caddy to determine the submodule.
+                ParseVerbLine      caddyfile.Unmarshaler // An optional [caddyfile.Unmarshaler]. If specified will be used to decode the second item on the first line of the config.
+        }
+        // LifeCyclable is a submodule that can be started.
+        LifeCyclable[T any] interface {
+                caddy.Module
+                Start(T) error
+        }
+)
+
+// UnmarshalJSON returns an error preventing [LifeCycler] from being used in configuration.
+func (*LifeCycler[T]) UnmarshalJSON([]byte) error <span class="cov8" title="1">{ return errors.New("do not unmarshal") }</span>
+
+// MarshalJSON returns an error preventing [LifeCycler] from being used in configuration.
+func (*LifeCycler[T]) MarshalJSON() ([]byte, error) <span class="cov8" title="1">{ return nil, errors.New("do not marshal") }</span>
+
+// Provision loads submodules from the config. `info` must not be nil and the `Raw` field must be set.
+func (l *LifeCycler[T]) Provision(ctx caddy.Context, info *ProvisionInfo) error <span class="cov8" title="1">{
+        if info == nil || info.Raw == nil </span><span class="cov8" title="1">{
+                return errors.New("no info")
+        }</span>
+
+        <span class="cov8" title="1">if *info.Raw != nil </span><span class="cov8" title="1">{
+                // Load submodules
+                val, err := ctx.LoadModule(info.StructPointer, info.FieldName)
+                if err != nil </span><span class="cov8" title="1">{
+                        return fmt.Errorf("failed to provision field %q: %w", info.FieldName, err)
+                }</span>
+                <span class="cov8" title="1">*info.Raw = nil
+
+                raw := val.([]any)
+                l.Modules = make([]LifeCyclable[T], len(raw))
+                l.Started = make([]LifeCyclable[T], 0, len(raw))
+                for i, v := range raw </span><span class="cov8" title="1">{
+                        // Assert submodule to correct type
+                        vv, ok := v.(LifeCyclable[T])
+                        if !ok </span><span class="cov8" title="1">{
+                                return fmt.Errorf("expected type LifeCyclable[%s], got type %T", func() (s string) </span><span class="cov8" title="1">{
+                                        defer func() </span><span class="cov8" title="1">{
+                                                // Swallow reflect panics
+                                                recover()
+                                                if s == "" </span><span class="cov8" title="1">{
+                                                        s = "&lt;unknown type&gt;"
+                                                }</span>
+                                        }()
+                                        <span class="cov8" title="1">return reflect.TypeOf(new(T)).Elem().Name()</span>
+                                }(), v)
+                        }
+                        <span class="cov8" title="1">l.Modules[i] = vv</span>
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// SetValue sets the internal value that will be passed to submodules.
+func (l *LifeCycler[T]) SetValue(v T) <span class="cov8" title="1">{ l.V = v }</span>
+
+// Start starts submodules and passes the stored value into them.
+func (l *LifeCycler[T]) Start() error <span class="cov8" title="1">{
+        // Loop through each module. Use standard iterator to capture module number.
+        for i := 0; len(l.Modules) &gt; 0; i++ </span><span class="cov8" title="1">{
+                // Start the module in a separate function to capture panics.
+                if err := func(op LifeCyclable[T]) (err error) </span><span class="cov8" title="1">{
+                        defer func() </span><span class="cov8" title="1">{
+                                // Capture revcover
+                                if r := recover(); r != nil </span><span class="cov8" title="1">{
+                                        err = errors.Join(err, fmt.Errorf("recovered panic starting %[2]s[%[1]d]: %[3]v", i, op.CaddyModule().ID, r))
+                                }</span>
+                                // Add information to errors
+                                <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                                        err = errors.Join(err, fmt.Errorf("failed to start %[2]s[%[1]d]", i, op.CaddyModule().ID))
+                                }</span>
+                        }()
+                        // Try to start
+                        <span class="cov8" title="1">return op.Start(l.V)</span>
+                }(l.Modules[0]); err != nil <span class="cov8" title="1">{
+                        return err
+                }</span>
+                // Module started, keep track of it.
+                <span class="cov8" title="1">l.Started = append(l.Started, l.Modules[0])
+                l.Modules = l.Modules[1:]</span>
+        }
+        // All modules are started
+        <span class="cov8" title="1">l.Modules = nil
+        // Don't need this value anymore
+        l.V = *new(T)
+        return nil</span>
+}
+
+// Cleanup clears the lifecycler struct to help the GC.
+// Any caddy submodules will be cleaned up by caddy.
+func (l *LifeCycler[T]) Cleanup() (err error) <span class="cov8" title="1">{
+        *l = LifeCycler[T]{}
+        return
+}</span>
+
+// UnmarshalCaddyfile unmarshals a module from a caddyfile.
+// `info` must not be nil and must have the `raw` and `SubModuleSpecifier` fields set.
+//
+//        {
+//          &lt;verb&gt; [rest of line] {
+//            &lt;submodule name&gt; &lt;submodule config&gt;
+//          }
+//        }
+func (l *LifeCycler[T]) UnmarshalCaddyfile(d *caddyfile.Dispenser, info *CaddyfileInfo) error <span class="cov8" title="1">{
+        if info == nil || info.Raw == nil || info.SubModuleSpecifier == "" </span><span class="cov8" title="1">{
+                return errors.New("not enough information to unmarshal caddyfile")
+        }</span>
+
+        <span class="cov8" title="1">for d.Next() </span><span class="cov8" title="1">{
+                if info.ParseVerbLine != nil </span><span class="cov8" title="1">{
+                        if !d.NextArg() </span><span class="cov8" title="1">{
+                                return d.ArgErr()
+                        }</span>
+                        <span class="cov8" title="1">if err := info.ParseVerbLine.UnmarshalCaddyfile(d); err != nil </span><span class="cov8" title="1">{
+                                return err
+                        }</span>
+                }
+
+                <span class="cov8" title="1">for nesting := d.Nesting(); d.NextBlock(nesting); </span><span class="cov8" title="1">{
+                        modName := d.Val()
+                        v, err := caddyfile.UnmarshalModule(d, strings.Join(info.ModuleID, ".")+"."+modName)
+                        if err != nil </span><span class="cov8" title="1">{
+                                return err
+                        }</span>
+                        <span class="cov8" title="1">*info.Raw = append(*info.Raw, caddyconfig.JSONModuleObject(v, info.SubModuleSpecifier, modName, nil))</span>
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">// Package test_caddy provides mock types and utilities for testing caddy modules.
+package test_caddy
+
+import (
+        "context"
+        "encoding/json"
+        "github.com/caddyserver/caddy/v2"
+        "github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+        "github.com/google/uuid"
+        "github.com/point-c/caddy/pkg/lifecycler"
+        "github.com/stretchr/testify/require"
+        "reflect"
+        "testing"
+        "unsafe"
+)
+
+// NewCaddyContext returns an instantiated caddy context.
+// This differs from [caddy.NewContext] in that the context's config is set and the `apps` map is initialized.
+// This is required to load other apps in provision for some tests.
+//
+// UNSTABLE: Heavy use of reflect and unsafe pointers to access unexported struct fields.
+func NewCaddyContext(t testing.TB, base context.Context, cfg caddy.Config) (caddy.Context, context.CancelFunc) <span class="cov8" title="1">{
+        ctx := caddy.Context{Context: base}
+
+        // Set unexposed 'cfg' field
+        f, ok := reflect.TypeOf(ctx).FieldByName("cfg")
+        require.True(t, ok)
+        cfgPtr := uintptr(reflect.ValueOf(&amp;ctx).UnsafePointer()) + f.Offset
+        *(**caddy.Config)(unsafe.Pointer(cfgPtr)) = &amp;cfg
+
+        // Initialize 'apps' map
+        f, ok = reflect.TypeOf(cfg).FieldByName("apps")
+        require.True(t, ok)
+        appsPtr := uintptr(reflect.ValueOf(&amp;cfg).UnsafePointer()) + f.Offset
+        *(*map[string]caddy.App)(unsafe.Pointer(appsPtr)) = map[string]caddy.App{}
+
+        // Return new context
+        return caddy.NewContext(ctx)
+}</span>
+
+var (
+        _ caddy.Module                 = (*TestModule[any])(nil)
+        _ caddyfile.Unmarshaler        = (*TestModule[any])(nil)
+        _ caddy.Provisioner            = (*TestModule[any])(nil)
+        _ caddy.Validator              = (*TestModule[any])(nil)
+        _ lifecycler.LifeCyclable[any] = (*TestModule[any])(nil)
+        _ caddy.CleanerUpper           = (*TestModule[any])(nil)
+        _ json.Unmarshaler             = (*TestModule[any])(nil)
+        _ json.Marshaler               = (*TestModule[any])(nil)
+)
+
+// TestModule is a mock base caddy module. It implements the functions in the caddy lifecycle.
+// It also implements [lifecycler.LifeCyclable] and the json marshalling methods.
+type TestModule[T any] struct {
+        t                    testing.TB
+        ID                   string         `json:"-"`
+        Module               caddy.ModuleID `json:"-"`
+        New                  func() caddy.Module
+        UnmarshalCaddyfileFn func(*caddyfile.Dispenser) error `json:"-"`
+        ProvisionerFn        func(caddy.Context) error        `json:"-"`
+        ValidateFn           func() error                     `json:"-"`
+        CleanupFn            func() error                     `json:"-"`
+        StartFn              func(T) error                    `json:"-"`
+        MarshalJSONFn        func() ([]byte, error)           `json:"-"`
+        UnmarshalJSONFn      func(b []byte) error             `json:"-"`
+}
+
+// NewTestModule creates and initializes a new instance of [TestModule].
+func NewTestModule[T any, Parent caddy.Module](t testing.TB, p *Parent, fn func(Parent) *TestModule[T], module string) <span class="cov8" title="1">{
+        id := "test" + uuid.NewString()
+        *fn(*p) = TestModule[T]{
+                t:      t,
+                ID:     id,
+                Module: caddy.ModuleID(module + id),
+                New:    func() caddy.Module </span><span class="cov8" title="1">{ return *p }</span>,
+        }
+}
+
+// MarshalJSON attempts to call MarshalJSONFn. If MarshalJSONFn is not set, an empty struct is marshalled and returned instead.
+func (t *TestModule[T]) MarshalJSON() ([]byte, error) <span class="cov8" title="1">{
+        if t.MarshalJSONFn != nil </span><span class="cov8" title="1">{
+                return t.MarshalJSONFn()
+        }</span>
+        <span class="cov8" title="1">return json.Marshal(struct{}{})</span>
+}
+
+// UnmarshalJSON attempts to call UnmarshalJSONFn. If UnmarshalJSONFn is not set, nil is returned.
+func (t *TestModule[T]) UnmarshalJSON(b []byte) error <span class="cov8" title="1">{
+        if t.UnmarshalJSONFn != nil </span><span class="cov8" title="1">{
+                return t.UnmarshalJSONFn(b)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Register registers this module with caddy.
+func (t *TestModule[T]) Register() <span class="cov8" title="1">{ caddy.RegisterModule(t) }</span>
+
+// CaddyModule returns the [caddy.ModuleInfo] for this module.
+// The New method returns this instance everytime.
+func (t *TestModule[T]) CaddyModule() caddy.ModuleInfo <span class="cov8" title="1">{
+        return caddy.ModuleInfo{
+                ID:  t.Module,
+                New: func() caddy.Module </span><span class="cov8" title="1">{ return t }</span>,
+        }
+}
+
+// Provision attempts to call ProvisionerFn. If ProvisionerFn is not set, nil is returned.
+func (t *TestModule[T]) Provision(ctx caddy.Context) error <span class="cov8" title="1">{
+        if t.ProvisionerFn != nil </span><span class="cov8" title="1">{
+                return t.ProvisionerFn(ctx)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Validate attempts to call ValidateFn. If ValidateFn is not set, nil is returned.
+func (t *TestModule[T]) Validate() error <span class="cov8" title="1">{
+        if t.ValidateFn != nil </span><span class="cov8" title="1">{
+                return t.ValidateFn()
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Start attempts to call StartFn. If StartFn is not set, nil is returned.
+func (t *TestModule[T]) Start(v T) error <span class="cov8" title="1">{
+        if t.StartFn != nil </span><span class="cov8" title="1">{
+                return t.StartFn(v)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Cleanup attempts to call CleanupFn. If CleanupFn is not set, nil is returned.
+func (t *TestModule[T]) Cleanup() error <span class="cov8" title="1">{
+        if t.CleanupFn != nil </span><span class="cov8" title="1">{
+                return t.CleanupFn()
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// UnmarshalCaddyfile attempts to call UnmarshalCaddyfileFn. If UnmarshalCaddyfileFn is not set, nil is returned.
+func (t *TestModule[T]) UnmarshalCaddyfile(d *caddyfile.Dispenser) error <span class="cov8" title="1">{
+        if t.UnmarshalCaddyfileFn != nil </span><span class="cov8" title="1">{
+                return t.UnmarshalCaddyfileFn(d)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package test_caddy
+
+import (
+        "errors"
+        "net"
+        "testing"
+        "time"
+)
+
+var _ net.Conn = (*TestConn)(nil)
+
+// TestConn is a mock [net.Conn].
+type TestConn struct {
+        t                  testing.TB
+        ReadFn             func([]byte) (int, error)
+        WriteFn            func([]byte) (int, error)
+        CloseFn            func() error
+        LocalAddrFn        func() net.Addr
+        RemoteAddrFn       func() net.Addr
+        SetDeadlineFn      func(time.Time) error
+        SetReadDeadlineFn  func(time.Time) error
+        SetWriteDeadlineFn func(time.Time) error
+}
+
+// NewTestConn creates and initializes a new instance of [TestConn].
+func NewTestConn(t testing.TB) *TestConn <span class="cov8" title="1">{
+        return &amp;TestConn{t: t}
+}</span>
+
+// Read attempts to call ReadFn. If ReadFn is not set, an error is returned.
+func (tc *TestConn) Read(b []byte) (int, error) <span class="cov8" title="1">{
+        if tc.ReadFn != nil </span><span class="cov8" title="1">{
+                return tc.ReadFn(b)
+        }</span>
+        <span class="cov8" title="1">return 0, errors.New("read not implemented")</span>
+}
+
+// Write attempts to call WriteFn. If WriteFn is not set, an error is returned.
+func (tc *TestConn) Write(b []byte) (int, error) <span class="cov8" title="1">{
+        if tc.WriteFn != nil </span><span class="cov8" title="1">{
+                return tc.WriteFn(b)
+        }</span>
+        <span class="cov8" title="1">return 0, errors.New("write not implemented")</span>
+}
+
+// Close attempts to call CloseFn. If CloseFn is not set, nil is returned.
+func (tc *TestConn) Close() error <span class="cov8" title="1">{
+        if tc.CloseFn != nil </span><span class="cov8" title="1">{
+                return tc.CloseFn()
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// LocalAddr attempts to call LocalAddrFn. If LocalAddrFn is not set, nil is returned.
+func (tc *TestConn) LocalAddr() net.Addr <span class="cov8" title="1">{
+        if tc.LocalAddrFn != nil </span><span class="cov8" title="1">{
+                return tc.LocalAddrFn()
+        }</span>
+        <span class="cov8" title="1">return &amp;net.TCPAddr{}</span>
+}
+
+// RemoteAddr attempts to call RemoteAddrFn. If RemoteAddrFn is not set, a pointer to a [net.TCPAddr] is returned..
+func (tc *TestConn) RemoteAddr() net.Addr <span class="cov8" title="1">{
+        if tc.RemoteAddrFn != nil </span><span class="cov8" title="1">{
+                return tc.RemoteAddrFn()
+        }</span>
+        <span class="cov8" title="1">return &amp;net.TCPAddr{}</span>
+}
+
+// SetDeadline attempts to call SetDeadlineFn. If SetDeadlineFn is not set, nil is returned.
+func (tc *TestConn) SetDeadline(t time.Time) error <span class="cov8" title="1">{
+        if tc.SetDeadlineFn != nil </span><span class="cov8" title="1">{
+                return tc.SetDeadlineFn(t)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// SetReadDeadline attempts to call SetReadDeadlineFn. If SetReadDeadlineFn is not set, nil is returned.
+func (tc *TestConn) SetReadDeadline(t time.Time) error <span class="cov8" title="1">{
+        if tc.SetReadDeadlineFn != nil </span><span class="cov8" title="1">{
+                return tc.SetReadDeadlineFn(t)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// SetWriteDeadline attempts to call SetWriteDeadlineFn. If SetWriteDeadlineFn is not set, nil is returned.
+func (tc *TestConn) SetWriteDeadline(t time.Time) error <span class="cov8" title="1">{
+        if tc.SetWriteDeadlineFn != nil </span><span class="cov8" title="1">{
+                return tc.SetWriteDeadlineFn(t)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package test_caddy
+
+import (
+        "context"
+        "errors"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "net"
+        "testing"
+)
+
+var _ pointc.Dialer = (*TestDialer)(nil)
+
+// TestDialer is a mock [pointc.Dialer].
+type TestDialer struct {
+        t            testing.TB
+        DialFn       func(context.Context, *net.TCPAddr) (net.Conn, error)
+        DialPacketFn func(*net.UDPAddr) (net.PacketConn, error)
+}
+
+// NewTestDialer creates and initializes a new instance of [TestDialer].
+func NewTestDialer(t testing.TB) *TestDialer <span class="cov8" title="1">{
+        return &amp;TestDialer{t: t}
+}</span>
+
+// Dial attempts to call DialFn. If DialFn is not set, an error is returned.
+func (td *TestDialer) Dial(ctx context.Context, addr *net.TCPAddr) (net.Conn, error) <span class="cov8" title="1">{
+        if td.DialFn != nil </span><span class="cov8" title="1">{
+                return td.DialFn(ctx, addr)
+        }</span>
+        <span class="cov8" title="1">return nil, errors.New("dial not implemented")</span>
+}
+
+// DialPacket attempts to call DialPacketFn. If DialPacketFn is not set, an error is returned.
+func (td *TestDialer) DialPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        if td.DialPacketFn != nil </span><span class="cov8" title="1">{
+                return td.DialPacketFn(addr)
+        }</span>
+        <span class="cov8" title="1">return nil, errors.New("dialPacket not implemented")</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package test_caddy
+
+import (
+        "errors"
+        "net"
+        "testing"
+)
+
+var _ net.Listener = (*TestListener)(nil)
+
+// TestListener is a mock [net.Listener].
+type TestListener struct {
+        t        testing.TB
+        AcceptFn func() (net.Conn, error) `json:"-"`
+        CloseFn  func() error             `json:"-"`
+        AddrFn   func() net.Addr          `json:"-"`
+}
+
+// NewTestListener creates and initializes a new instance of [TestListener].
+func NewTestListener(t testing.TB) *TestListener <span class="cov8" title="1">{
+        return &amp;TestListener{t: t}
+}</span>
+
+// Accept attempts to call AcceptFn. If AcceptFn is not set, an error is returned.
+func (tl *TestListener) Accept() (net.Conn, error) <span class="cov8" title="1">{
+        if tl.AcceptFn != nil </span><span class="cov8" title="1">{
+                return tl.AcceptFn()
+        }</span>
+        <span class="cov8" title="1">return nil, errors.New("accept not implemented")</span>
+}
+
+// Close attempts to call CloseFn. If CloseFn is not set, nil is returned.
+func (tl *TestListener) Close() error <span class="cov8" title="1">{
+        if tl.CloseFn != nil </span><span class="cov8" title="1">{
+                return tl.CloseFn()
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Addr attempts to call AddrFn. If AddrFn is not set, a pointer to a [net.TCPAddr] is returned.
+func (tl *TestListener) Addr() net.Addr <span class="cov8" title="1">{
+        if tl.AddrFn != nil </span><span class="cov8" title="1">{
+                return tl.AddrFn()
+        }</span>
+        <span class="cov8" title="1">return &amp;net.TCPAddr{}</span>
+}
+
+// TestListenerModule is a mock [net.Listener] that can also be used as a Caddy module.
+type TestListenerModule[T any] struct {
+        TestListener
+        TestModule[T]
+}
+
+// NewTestListenerModule creates and initializes a new instance of [TestListenerModule].
+func NewTestListenerModule[T any](t testing.TB) (v *TestListenerModule[T]) <span class="cov8" title="1">{
+        defer NewTestModule[T, *TestListenerModule[T]](t, &amp;v, func(v *TestListenerModule[T]) *TestModule[T] </span><span class="cov8" title="1">{ return &amp;v.TestModule }</span>, "caddy.listeners.merge.")
+        <span class="cov8" title="1">return &amp;TestListenerModule[T]{TestListener: *NewTestListener(t)}</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package test_caddy
+
+import (
+        pointc "github.com/point-c/caddy/module/point-c"
+        "testing"
+)
+
+var _ pointc.NetLookup = (*TestNetLookup)(nil)
+
+// TestNetLookup implements [pointc.NetLookup].
+type TestNetLookup struct {
+        t        testing.TB
+        LookupFn func(string) (pointc.Net, bool)
+}
+
+// NewTestNetLookup creates and initializes a new instance of [TestNetLookup].
+func NewTestNetLookup(t testing.TB) *TestNetLookup <span class="cov8" title="1">{
+        return &amp;TestNetLookup{t: t}
+}</span>
+
+// Lookup attempts to call LookupFn. If LookupFn is not set (nil, false) is returned.
+func (tnl *TestNetLookup) Lookup(name string) (pointc.Net, bool) <span class="cov8" title="1">{
+        if tnl.LookupFn != nil </span><span class="cov8" title="1">{
+                return tnl.LookupFn(name)
+        }</span>
+        <span class="cov8" title="1">return nil, false</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package test_caddy
+
+import (
+        "errors"
+        pointc "github.com/point-c/caddy/module/point-c"
+        "net"
+        "testing"
+)
+
+var _ pointc.Net = (*TestNet)(nil)
+
+// TestNet is a mock point-c network net module.
+type TestNet struct {
+        t              testing.TB
+        ListenFn       func(*net.TCPAddr) (net.Listener, error)
+        ListenPacketFn func(*net.UDPAddr) (net.PacketConn, error)
+        DialerFn       func(net.IP, uint16) pointc.Dialer
+        LocalAddrFn    func() net.IP
+}
+
+// NewTestNet creates and initializes a new instance of [TestNet].
+func NewTestNet(t testing.TB) *TestNet <span class="cov8" title="1">{
+        return &amp;TestNet{t: t}
+}</span>
+
+// Listen attempts to call ListenFn. If ListenFn is not set, an error is returned.
+func (tn *TestNet) Listen(addr *net.TCPAddr) (net.Listener, error) <span class="cov8" title="1">{
+        if tn.ListenFn != nil </span><span class="cov8" title="1">{
+                return tn.ListenFn(addr)
+        }</span>
+        <span class="cov8" title="1">return nil, errors.New("listen not implemented")</span>
+}
+
+// ListenPacket attempts to call ListenPacketFn. If ListenPacketFn is not set, an error is returned.
+func (tn *TestNet) ListenPacket(addr *net.UDPAddr) (net.PacketConn, error) <span class="cov8" title="1">{
+        if tn.ListenPacketFn != nil </span><span class="cov8" title="1">{
+                return tn.ListenPacketFn(addr)
+        }</span>
+        <span class="cov8" title="1">return nil, errors.New("ListenPacket not implemented")</span>
+}
+
+// Dialer attempts to call DialerFn. If DialerFn is not set, [NewTestDialer] is used to create a value.
+func (tn *TestNet) Dialer(laddr net.IP, port uint16) pointc.Dialer <span class="cov8" title="1">{
+        if tn.DialerFn != nil </span><span class="cov8" title="1">{
+                return tn.DialerFn(laddr, port)
+        }</span>
+        <span class="cov8" title="1">return NewTestDialer(tn.t)</span>
+}
+
+// LocalAddr attempts to call LocalAddrFn. If LocalAddrFn is not set, an error is returned.
+func (tn *TestNet) LocalAddr() net.IP <span class="cov8" title="1">{
+        if tn.LocalAddrFn != nil </span><span class="cov8" title="1">{
+                return tn.LocalAddrFn()
+        }</span>
+        <span class="cov8" title="1">return net.IPv4zero</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package test_caddy
+
+import (
+        pointc "github.com/point-c/caddy/module/point-c"
+        "testing"
+)
+
+var _ pointc.NetOp = (*TestNetOp)(nil)
+
+// TestNetOp is a mock point-c network operation.
+type TestNetOp struct{ TestModule[pointc.NetLookup] }
+
+// NewTestNetOp creates and initializes a new instance of [TestNetOp].
+func NewTestNetOp(t testing.TB) (v *TestNetOp) <span class="cov8" title="1">{
+        defer NewTestModule[pointc.NetLookup, *TestNetOp](t, &amp;v, func(v *TestNetOp) *TestModule[pointc.NetLookup] </span><span class="cov8" title="1">{ return &amp;v.TestModule }</span>, "point-c.op.")
+        <span class="cov8" title="1">return &amp;TestNetOp{}</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package test_caddy
+
+import (
+        pointc "github.com/point-c/caddy/module/point-c"
+        "testing"
+)
+
+var _ pointc.Network = (*TestNetwork)(nil)
+
+// TestNetwork is a mock point-c network.
+type TestNetwork struct {
+        TestModule[pointc.RegisterFunc]
+}
+
+// NewTestNetwork creates and initializes a new instance of [TestNetwork].
+func NewTestNetwork(t testing.TB) (v *TestNetwork) <span class="cov8" title="1">{
+        defer NewTestModule[pointc.RegisterFunc, *TestNetwork](t, &amp;v, func(v *TestNetwork) *TestModule[pointc.RegisterFunc] </span><span class="cov8" title="1">{ return &amp;v.TestModule }</span>, "point-c.net.")
+        <span class="cov8" title="1">return &amp;TestNetwork{}</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
